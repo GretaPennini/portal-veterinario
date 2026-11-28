@@ -1,0 +1,22 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Dependencias de PHP (Composer)
+vendor/
+
+# Dependencias de JavaScript
+node_modules/
+
+#Configuración de editores
+.vscode/
+.idea/
+
+# Archivos temporales y registros
+*.log
+*.tmp
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
