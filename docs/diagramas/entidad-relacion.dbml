@@ -1,0 +1,429 @@
+
+Project portal_veterinario {
+  database_type: 'MySQL'
+  Note: 'Portal del paciente veterinario multiclinica y tienda online'
+}
+
+
+
+//**********ENUMERACIONES**********
+
+Enum mascotas_sexo {
+  Macho
+  Hembra
+  Desconocido
+}
+
+Enum permisos_clinicas_estado {
+  Pendiente
+  Autorizado
+  Revocado
+  Rechazado
+}
+
+Enum citas_estado {
+  Pendiente
+  Confirmada
+  Realizada
+  Cancelada
+}
+
+Enum desparasitaciones_tipo {
+  Interna
+  Externa
+  Ambas
+}
+
+Enum tratamientos_estado {
+  Activo
+  Finalizado
+  Suspendido
+}
+
+Enum notificaciones_tipo {
+  Cita
+  Vacuna
+  Desparasitacion
+  Tratamiento
+  Pedido
+  General
+}
+
+Enum log_accesos_accion {
+  Consulta
+  Creacion
+  Modificacion
+  Eliminacion
+  Acceso_denegado
+}
+
+Enum pedidos_estado {
+  Pendiente
+  Confirmado
+  Preparando
+  Enviado
+  Entregado
+  Cancelado
+}
+
+
+
+//**********USUARIOS Y ROLES**********
+
+Table roles {
+  id_rol int [pk, increment]
+  nombre varchar(30) [unique, not null]
+  descripcion varchar(150)
+}
+
+Table usuarios {
+  id_usuario int [pk, increment]
+  id_rol int [not null]
+  nombre varchar(50) [not null]
+  apellidos varchar(100) [not null]
+  email varchar(150) [unique, not null]
+  contrasena varchar(255) [not null]
+  telefono varchar(20)
+  direccion varchar(200)
+  fecha_registro datetime [default: `CURRENT_TIMESTAMP`]
+  activo boolean [not null, default: true]
+}
+
+
+
+//**********CLINICAS Y PERSONAL**********
+
+Table clinicas {
+  id_clinica int [pk, increment]
+  nombre varchar(100) [not null]
+  cif varchar(15) [unique]
+  direccion varchar(200) [not null]
+  localidad varchar(100)
+  codigo_postal varchar(10)
+  telefono varchar(20)
+  email varchar(150)
+  activo boolean [not null, default: true]
+}
+
+Table personal_clinica {
+  id_personal int [pk, increment]
+  id_usuario int [not null]
+  id_clinica int [not null]
+  cargo varchar(50) [not null]
+  activo boolean [not null, default: true]
+
+  indexes {
+    (id_usuario, id_clinica) [unique]
+  }
+}
+
+Table veterinarios {
+  id_veterinario int [pk, increment]
+  id_usuario int [unique, not null]
+  id_clinica int [not null]
+  numero_colegiado varchar(30) [unique, not null]
+  especialidad varchar(100)
+  por_defecto boolean [not null, default: false]
+  activo boolean [not null, default: true]
+}
+
+
+
+//**********MASCOTAS**********
+
+Table especies {
+  id_especie int [pk, increment]
+  nombre varchar(50) [unique, not null]
+}
+
+Table razas {
+  id_raza int [pk, increment]
+  id_especie int [not null]
+  nombre varchar(80) [not null]
+
+  indexes {
+    (id_especie, nombre) [unique]
+  }
+}
+
+Table mascotas {
+  id_mascota int [pk, increment]
+  id_usuario int [not null]
+  id_raza int [not null]
+  nombre varchar(50) [not null]
+  sexo mascotas_sexo
+  fecha_nacimiento date
+  numero_microchip varchar(30) [unique]
+  peso decimal(6,2)
+  esterilizado boolean [default: false]
+  fotografia varchar(255)
+  observaciones text
+  activo boolean [not null, default: true]
+}
+
+
+
+//**********PERMISOS ENTRE CLINICAS**********
+
+Table permisos_clinicas {
+  id_permiso int [pk, increment]
+  id_mascota int [not null]
+  id_clinica int [not null]
+  otorgado_por int [null]
+  fecha_solicitud datetime [default: `CURRENT_TIMESTAMP`]
+  fecha_autorizacion datetime
+  fecha_caducidad datetime
+  fecha_revocacion datetime
+  estado permisos_clinicas_estado [not null, default: 'Pendiente']
+
+  indexes {
+    (id_mascota, id_clinica) [unique]
+  }
+}
+
+
+
+//**********CITAS VETERINARIAS**********
+
+Table citas {
+  id_cita int [pk, increment]
+  id_mascota int [not null]
+  id_clinica int [not null]
+  id_veterinario int [not null]
+  fecha_hora datetime [not null]
+  motivo varchar(255) [not null]
+  estado citas_estado [not null, default: 'Pendiente']
+  observaciones text
+
+  indexes {
+    (id_veterinario, fecha_hora)
+  }
+}
+
+
+
+//**********HISTORIAL CLINICO**********
+
+Table historial_clinico {
+  id_historial int [pk, increment]
+  id_mascota int [not null]
+  id_veterinario int [not null]
+  id_clinica int [not null]
+  id_cita int [unique, null]
+  fecha datetime [not null]
+  motivo_consulta varchar(255)
+  diagnostico text
+  observaciones text
+  peso decimal(6,2)
+}
+
+
+
+//**********VACUNAS**********
+
+Table vacunas_catalogo {
+  id_vacuna_catalogo int [pk, increment]
+  id_especie int [not null]
+  nombre varchar(100) [not null]
+  descripcion text
+  intervalo_dias int
+  activo boolean [not null, default: true]
+}
+
+Table vacunas {
+  id_vacuna int [pk, increment]
+  id_historial int [not null]
+  id_vacuna_catalogo int [not null]
+  laboratorio varchar(100)
+  numero_lote varchar(50)
+  fecha_administracion date [not null]
+  proxima_dosis date
+  observaciones text
+}
+
+
+
+//**********DESPARASITACIONES**********
+
+Table desparasitaciones {
+  id_desparasitacion int [pk, increment]
+  id_historial int [not null]
+  producto varchar(100) [not null]
+  tipo desparasitaciones_tipo
+  dosis varchar(100)
+  fecha_administracion date [not null]
+  proxima_dosis date
+  observaciones text
+}
+
+
+
+//**********TRATAMIENTOS**********
+
+Table tratamientos {
+  id_tratamiento int [pk, increment]
+  id_historial int [not null]
+  medicamento varchar(100) [not null]
+  dosis varchar(100)
+  frecuencia varchar(100)
+  fecha_inicio date [not null]
+  fecha_fin date
+  instrucciones text
+  estado tratamientos_estado [not null, default: 'Activo']
+}
+
+
+
+//**********NOTIFICACIONES Y RECORDATORIOS**********
+
+Table notificaciones {
+  id_notificacion int [pk, increment]
+  id_usuario int [not null]
+  id_mascota int [null]
+  tipo notificaciones_tipo [not null]
+  titulo varchar(150) [not null]
+  mensaje text [not null]
+  fecha_creacion datetime [default: `CURRENT_TIMESTAMP`]
+  fecha_programada datetime
+  fecha_envio datetime
+  enviada boolean [not null, default: false]
+  leida boolean [not null, default: false]
+}
+
+
+
+//**********AUDITORIA Y SEGURIDAD**********
+
+Table log_accesos {
+  id_log int [pk, increment]
+  id_usuario int [not null]
+  id_clinica int [null]
+  id_mascota int [null]
+  id_historial int [null]
+  accion log_accesos_accion [not null]
+  fecha datetime [default: `CURRENT_TIMESTAMP`]
+  direccion_ip varchar(45)
+  descripcion varchar(255)
+}
+
+
+
+//**********TIENDA ONLINE**********
+
+Table categorias {
+  id_categoria int [pk, increment]
+  nombre varchar(80) [unique, not null]
+  descripcion text
+}
+
+Table productos {
+  id_producto int [pk, increment]
+  id_categoria int [not null]
+  nombre varchar(100) [not null]
+  descripcion text
+  precio decimal(10,2) [not null]
+  stock int [not null, default: 0]
+  imagen varchar(255)
+  activo boolean [not null, default: true]
+}
+
+Table pedidos {
+  id_pedido int [pk, increment]
+  id_usuario int [not null]
+  fecha_pedido datetime [default: `CURRENT_TIMESTAMP`]
+  total decimal(10,2) [not null]
+  direccion_envio varchar(255)
+  estado pedidos_estado [not null, default: 'Pendiente']
+}
+
+Table detalles_pedido {
+  id_detalle int [pk, increment]
+  id_pedido int [not null]
+  id_producto int [not null]
+  cantidad int [not null]
+  precio_unitario decimal(10,2) [not null]
+
+  indexes {
+    (id_pedido, id_producto) [unique]
+  }
+}
+
+
+
+//**********RELACIONES ENTRE LAS TABLAS**********
+
+//Usuarios y roles
+
+Ref: usuarios.id_rol > roles.id_rol
+
+
+//Clinicas y personal
+
+Ref: personal_clinica.id_usuario > usuarios.id_usuario
+Ref: personal_clinica.id_clinica > clinicas.id_clinica
+Ref: usuarios.id_usuario - veterinarios.id_usuario
+Ref: veterinarios.id_clinica > clinicas.id_clinica
+
+
+//Mascotas, propietarios, especies y razas
+
+Ref: razas.id_especie > especies.id_especie
+Ref: mascotas.id_raza > razas.id_raza
+Ref: mascotas.id_usuario > usuarios.id_usuario
+
+
+//Permisos entre clinicas
+
+Ref: permisos_clinicas.id_mascota > mascotas.id_mascota
+Ref: permisos_clinicas.id_clinica > clinicas.id_clinica
+Ref: permisos_clinicas.otorgado_por >? usuarios.id_usuario
+
+
+//Citas veterinarias
+
+Ref: citas.id_mascota > mascotas.id_mascota
+Ref: citas.id_clinica > clinicas.id_clinica
+Ref: citas.id_veterinario > veterinarios.id_veterinario
+
+
+//Historial clinico
+
+Ref: historial_clinico.id_mascota > mascotas.id_mascota
+Ref: historial_clinico.id_veterinario > veterinarios.id_veterinario
+Ref: historial_clinico.id_clinica > clinicas.id_clinica
+Ref: citas.id_cita ?-? historial_clinico.id_cita
+
+
+//Vacunas
+
+Ref: vacunas_catalogo.id_especie > especies.id_especie
+Ref: vacunas.id_vacuna_catalogo > vacunas_catalogo.id_vacuna_catalogo
+Ref: vacunas.id_historial > historial_clinico.id_historial
+
+
+//Desparasitaciones y tratamientos
+
+Ref: desparasitaciones.id_historial > historial_clinico.id_historial
+Ref: tratamientos.id_historial > historial_clinico.id_historial
+
+
+//Notificaciones
+
+Ref: notificaciones.id_usuario > usuarios.id_usuario
+Ref: notificaciones.id_mascota >? mascotas.id_mascota
+
+
+//Auditoria de accesos
+
+Ref: log_accesos.id_usuario > usuarios.id_usuario
+Ref: log_accesos.id_clinica >? clinicas.id_clinica
+Ref: log_accesos.id_mascota >? mascotas.id_mascota
+Ref: log_accesos.id_historial >? historial_clinico.id_historial
+
+
+//Tienda online
+
+Ref: productos.id_categoria > categorias.id_categoria
+Ref: pedidos.id_usuario > usuarios.id_usuario
+Ref: detalles_pedido.id_pedido > pedidos.id_pedido
+Ref: detalles_pedido.id_producto > productos.id_producto

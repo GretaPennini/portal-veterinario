@@ -4,6 +4,17 @@ En este documento se registrarán los cambios importantes realizados durante el 
 
 ## En desarrollo
 
+### 30/11/2026
+
+- Diseño del modelo entidad-relación de la base de datos.
+- Definición de 21 tablas y 33 claves foráneas.
+- Incorporación del diagrama entidad-relación en formato PNG y DBML editable.
+- Creación del script SQL para la generación de la base de datos.
+- Validación del script en un contenedor Docker con MariaDB 10.11.
+- Verificación de la creaciión de las 21 tablas y 33 claves foráneas sin errores.
+- Eliminación de los archivos .gitkeep de los directorios que ya contienen archivos.
+- Detección de una incidencia en el flujo de trabajo de Git al fusionar por error la rama feature/estructura-inicial con main en lugar de develop, sin pérdida de información.
+
 ### 29/11/2026
 
 - Creación y clasificación de 18 etiquetas para las Issues.
