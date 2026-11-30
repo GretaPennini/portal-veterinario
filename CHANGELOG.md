@@ -4,6 +4,16 @@ En este documento se registrarán los cambios importantes realizados durante el 
 
 ## En desarrollo
 
+### 29/11/2026
+
+- Creación y clasificación de 18 etiquetas para las Issues.
+- Creación del milestone correspondiente a la entrega P2.
+- Creación de 12 Issues para organizar las tareas iniciales del proyecto.
+- Creación de la Wiki con 15 páginas de documentación.
+- Incorporación de un índice, menú lateral y pie de página común.
+- Vinculación de las páginas de la Wiki con sus Issues correspondientes.
+- Definición de las normas iniciales de mantenimiento de la documentación.
+
 ### 28/11/2026
 
 - README inicial con la descripción del proyecto.
