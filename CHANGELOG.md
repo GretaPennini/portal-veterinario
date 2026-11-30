@@ -14,6 +14,9 @@ En este documento se registrarán los cambios importantes realizados durante el 
 - Verificación de la creaciión de las 21 tablas y 33 claves foráneas sin errores.
 - Eliminación de los archivos .gitkeep de los directorios que ya contienen archivos.
 - Detección de una incidencia en el flujo de trabajo de Git al fusionar por error la rama feature/estructura-inicial con main en lugar de develop, sin pérdida de información.
+- Corrección del error anterior cambiando a la rama develop y realizando una fusión de avance rápido (fast-forward) con main. Como develop no había sufrido cambios, se ha podido actualizar sin conflictos ni pérdida de información.
+- Subida de los cambios a GitHub y comprobación de que ambas ramas apuntan al mismo commit.
+- Actualización de la rama feature/base-de-datos mediante git merge origin/develop para continuar trabajando con los últimos cambios.
 
 ### 29/11/2026
 
