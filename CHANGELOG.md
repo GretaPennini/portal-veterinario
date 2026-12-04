@@ -4,6 +4,17 @@ En este documento se registrarán los cambios importantes realizados durante el 
 
 ## En desarrollo
 
+### 04/12/2026
+
+Configuración básica de docker y PHP.
+
+Archivos:
+- docker-compose.yml
+- .dockerignore
+- Carpeta docker con Dockerfile y php.ini
+- .env.example
+- index.html muy simple en public para comprobar que funciona la base de datos.
+
 ### 30/11/2026
 
 - Diseño del modelo entidad-relación de la base de datos.
