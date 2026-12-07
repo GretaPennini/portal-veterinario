@@ -4,6 +4,25 @@ En este documento se registrarán los cambios importantes realizados durante el 
 
 ## En desarrollo
 
+### 07/12/2026
+- Actualización de las páginas de la Wiki para reflejar los avances realizados durante la P2.
+- Actualización de la documentación sobre objetivos y alcance, metodología, arquitectura, tecnologías, base de datos, instalación, funcionalidades, seguridad, accesibilidad, pruebas y despliegue.
+- Actualización del registro de cambios del proyecto.
+
+### 06/12/2026
+
+- Incorporación del diagrama de despliegue e infraestructura.
+- Integración de los avances realizados en la rama `develop`.
+- Documentación de las medidas de seguridad y los requisitos de accesibilidad previstos.
+- Elaboración del plan inicial de pruebas y validación.
+- Actualización del README con las tecnologías seleccionadas, la estructura del repositorio y las instrucciones de instalación y puesta en marcha.
+
+### 05/12/2026
+
+- Incorporación del diagrama de casos de uso en formato editable Draw.io.
+- Incorporación del diagrama de casos de uso en formato PNG para facilitar su visualización desde GitHub.
+- Integración de ambos archivos en la rama `develop` mediante Pull Requests.
+
 ### 04/12/2026
 
 Configuración básica de docker y PHP.
@@ -14,6 +33,10 @@ Archivos:
 - Carpeta docker con Dockerfile y php.ini
 - .env.example
 - index.html muy simple en public para comprobar que funciona la base de datos.
+
+Diagrama de clases:
+- Incorporación del diagrama de clases en formato PNG.
+- Incorporación de los recursos CSS y JavaScript de Bootstrap.
 
 ### 30/11/2026
 
