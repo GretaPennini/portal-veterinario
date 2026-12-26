@@ -6,8 +6,7 @@ Curso 2026/2027
 ## Equipo de desarrollo
 
 - Andrés Rabal
-- Greta Penini
-- Juanma Amate
+- Greta Pennini
 - Mari Piñero
 
 # Descripción del proyecto
