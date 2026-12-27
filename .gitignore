@@ -2,20 +2,42 @@
 .env
 .env.*
 !.env.example
+/auth.json
+/storage/*.key
 
-# Dependencias de PHP (Composer)
+# Dependencias de PHP y JavaScript
 vendor/
-
-# Dependencias de JavaScript
 node_modules/
+
+# Archivos generados por Laravel y Vite
+/public/build/
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/pail/
+/_ide_helper.php
+
+# Archivos de pruebas
+.phpunit.result.cache
+/.phpunit.cache/
 
 #Configuración de editores
 .vscode/
 .idea/
+/.cursor/
+/.codex/
+/.nova/
+/.zed/
+.phpactor.json
 
 # Archivos temporales y registros
 *.log
 *.tmp
+/laravel-temporal/
+
+# Configuración de Homestead
+Homestead.json
+Homestead.yaml
 
 # Archivos del sistema operativo
 .DS_Store
