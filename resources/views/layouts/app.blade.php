@@ -68,7 +68,7 @@
                     <!-- Logotipo y nombre del portal en el centro -->
                     <div class="col-2 col-md-4 d-flex justify-content-center">
 
-                        <a href="{{ url('/') }}"
+                        <a href="{{ route('inicio') }}"
                            class="navbar-brand portal-brand d-flex align-items-center gap-2 me-0"
                            aria-label="{{ config('app.name') }}">
 
@@ -85,34 +85,123 @@
                     </div>
 
                     <!-- Acceso del usuario a la derecha -->
-                    <div class="col-5 col-md-4 d-flex justify-content-end align-items-center">
+                    <div class="col-5 col-md-4 d-flex justify-content-end align-items-center gap-2">
 
-                        <!-- Notificaciones del usuario autenticado -->
                         @auth
 
+                            {{-- Obtener el usuario y sus iniciales --}}
+                            @php
+
+                                $usuario = auth()->user();
+
+                                $iniciales = \Illuminate\Support\Str::upper(
+                                    \Illuminate\Support\Str::substr(trim($usuario->nombre), 0, 1)
+                                    .
+                                    \Illuminate\Support\Str::substr(trim($usuario->apellidos), 0, 1)
+                                );
+
+                            @endphp
+
+                            <!-- Notificaciones del usuario autenticado -->
                             <button type="button"
-                                    class="btn btn-outline-primary rounded-circle me-2"
-                                    aria-label="Notificaciones"
+                                    class="btn btn-outline-primary rounded-circle flex-shrink-0 p-2"
+                                    aria-label="Notificaciones, próximamente disponibles"
                                     disabled>
 
-                                <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+                                <i class="bi bi-bell fs-5"
+                                   aria-hidden="true"></i>
 
                             </button>
 
+                            <!-- Menú del usuario autenticado -->
+                            <div class="dropdown">
+
+                                <!-- Botón de acceso al menú del usuario -->
+                                <button type="button"
+                                        class="btn btn-primary rounded-pill dropdown-toggle d-inline-flex align-items-center gap-1"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        aria-label="Menú de usuario de {{ $usuario->nombre }}">
+
+                                    <!-- Avatar con las iniciales del usuario -->
+                                    <span class="portal-avatar"
+                                          aria-hidden="true">
+
+                                        {{ $iniciales }}
+
+                                    </span>
+
+                                    <!-- Nombre del usuario en escritorio -->
+                                    <span class="d-none d-md-inline">
+
+                                        {{ \Illuminate\Support\Str::limit($usuario->nombre, 14) }}
+
+                                    </span>
+
+                                </button>
+
+                                <!-- Opciones del usuario -->
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+
+                                    <!-- Identificación del usuario -->
+                                    <li>
+
+                                        <span class="dropdown-header text-body">
+
+                                            {{ $usuario->nombre }}
+                                            {{ $usuario->apellidos }}
+
+                                        </span>
+
+                                    </li>
+
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+
+                                    <!-- Cierre de sesión -->
+                                    <li>
+
+                                        <form method="POST"
+                                              action="{{ route('logout') }}">
+
+                                            @csrf
+
+                                            <button type="submit"
+                                                    class="dropdown-item">
+
+                                                <i class="bi bi-box-arrow-right me-2"
+                                                   aria-hidden="true"></i>
+
+                                                Cerrar sesión
+
+                                            </button>
+
+                                        </form>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        @else
+
+                            <!-- Acceso a la pantalla de inicio de sesión -->
+                            <a href="{{ route('login') }}"
+                               class="btn btn-primary rounded-pill d-inline-flex align-items-center gap-2"
+                               aria-label="Iniciar sesión">
+
+                                <i class="bi bi-person-circle fs-5"
+                                   aria-hidden="true"></i>
+
+                                <span class="d-none d-md-inline">
+                                    Iniciar sesión
+                                </span>
+
+                            </a>
+
                         @endauth
-
-                        <!-- Acceso a la pantalla de inicio de sesión -->
-                        <a href="{{ route('login') }}"
-                           class="btn btn-primary rounded-pill d-inline-flex align-items-center gap-2"
-                           aria-label="Iniciar sesión">
-
-                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
-
-                            <span class="d-none d-md-inline">
-                                Iniciar sesión
-                            </span>
-
-                        </a>
 
                     </div>
 
@@ -150,9 +239,10 @@
                     <ul class="navbar-nav gap-2">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/') }}">
+                            <a class="nav-link" href="{{ route('inicio') }}">
 
-                                <i class="bi bi-house me-2" aria-hidden="true"></i>
+                                <i class="bi bi-house me-2"
+                                   aria-hidden="true"></i>
 
                                 Inicio
 
@@ -160,9 +250,10 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/') }}#servicios">
+                            <a class="nav-link" href="{{ route('inicio') }}#servicios">
 
-                                <i class="bi bi-heart-pulse me-2" aria-hidden="true"></i>
+                                <i class="bi bi-heart-pulse me-2"
+                                   aria-hidden="true"></i>
 
                                 Servicios
 
@@ -181,6 +272,21 @@
 
     <!-- Contenido principal -->
     <main id="contenido-principal" class="flex-grow-1" tabindex="-1">
+
+        <!-- Mensajes de confirmación en la página de inicio -->
+        @if (request()->routeIs('inicio') && session('success'))
+
+            <div class="container pt-3">
+
+                <x-mensaje tipo="success">
+
+                    {{ session('success') }}
+
+                </x-mensaje>
+
+            </div>
+
+        @endif
 
         @yield('contenido')
 

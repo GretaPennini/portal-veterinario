@@ -5,9 +5,7 @@
 @section('contenido')
 
     <!-- Migas de pan -->
-    <x-migas-pan :elementos="[
-        ['texto' => 'Iniciar sesión']
-    ]" />
+    <x-migas-pan :elementos="[['texto' => 'Iniciar sesión']]" />
 
     <!-- Formulario de inicio de sesión -->
     <section class="container pt-4 pb-5">
@@ -23,8 +21,7 @@
                         <!-- Cabecera del formulario -->
                         <div class="text-center mb-4">
 
-                            <i class="bi bi-person-circle display-4 text-primary"
-                               aria-hidden="true"></i>
+                            <i class="bi bi-person-circle display-4 text-primary" aria-hidden="true"></i>
 
                             <h1 class="h3 mt-3 fw-bold">
                                 Iniciar sesión
@@ -55,7 +52,7 @@
                         @endif
 
                         <!-- Formulario de acceso -->
-                        <form method="POST" action="{{ url('/login') }}">
+                        <form method="POST" action="{{ route('login.procesar') }}">
 
                             @csrf
 
@@ -111,8 +108,7 @@
                             <!-- Botón de acceso -->
                             <x-boton
                                 tipo="submit"
-                                class="w-100"
-                                disabled>
+                                class="w-100">
 
                                 Iniciar sesión
 
@@ -138,14 +134,12 @@
 
                             <p>¿No tienes cuenta?</p>
 
-                            <x-boton
-                                variante="outline-primary"
-                                class="w-100"
-                                disabled>
+                            <a href="{{ route('registro') }}"
+                               class="btn btn-outline-primary rounded-pill w-100">
 
                                 Crear cuenta
 
-                            </x-boton>
+                            </a>
 
                         </div>
 
