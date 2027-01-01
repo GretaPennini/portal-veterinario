@@ -1,3 +1,15 @@
+# Repositorio Git
 .git
+
+# Dependencias
 node_modules
 vendor
+
+# Variables de entorno y credenciales
+.env
+.env.*
+
+# Archivos temporales
+laravel-temporal
+*.log
+*.tmp

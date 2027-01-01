@@ -8,6 +8,7 @@ services:
       - "8100:80"
     volumes:
       - .:/var/www/html
+      - vendor_data:/var/www/html/vendor
       - ./docker/php.ini:/usr/local/etc/php/php.ini
     environment:
       APACHE_DOCUMENT_ROOT: /var/www/html/public
@@ -28,8 +29,7 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
-      # Opcional: ejecuta los .sql de esta carpeta al crear la BD por primera vez
-      - ./database:/docker-entrypoint-initdb.d:ro
+    
     ports:
       - "127.0.0.1:3307:3306"
     healthcheck:
@@ -57,6 +57,7 @@ services:
 
 volumes:
   db_data:
+  vendor_data:
 
 networks:
   app-network:

@@ -1,0 +1,518 @@
+/*PORTAL VETERINARIO - ESTILOS COMUNES*/
+
+
+/*Paleta de colores del modo claro*/
+:root,
+[data-bs-theme="light"] {
+    --portal-green: #389900;
+    --portal-orange: #ff8500;
+    --portal-yellow: #ffc107;
+
+    --portal-primary: var(--portal-green);
+    --portal-primary-hover: var(--portal-green);
+    --portal-primary-text: #171717;
+    --portal-secondary: var(--portal-orange);
+    --portal-soft: rgba(56, 153, 0, 0.12);
+    --portal-surface: #ffffff;
+    --portal-focus: var(--portal-green);
+
+    --portal-orange-hover: #ffa43d;
+    --portal-orange-text: #171717;
+
+    --bs-body-bg: #f8faf4;
+    --bs-body-color: #282828;
+    --bs-heading-color: var(--portal-green);
+    --bs-secondary-color: #505050;
+    --bs-border-color: #d5dfcc;
+    --bs-link-color: #282828;
+    --bs-link-hover-color: #282828;
+    --bs-link-color-rgb: 40, 40, 40;
+    --bs-link-hover-color-rgb: 40, 40, 40;
+    --bs-primary: var(--portal-green);
+    --bs-primary-rgb: 56, 153, 0;
+}
+
+
+/*Paleta de colores del modo oscuro*/
+[data-bs-theme="dark"] {
+    --portal-green: #389900;
+    --portal-orange: #ff8500;
+    --portal-yellow: #ffc107;
+
+    --portal-primary: var(--portal-green);
+    --portal-primary-hover: var(--portal-green);
+    --portal-primary-text: #171717;
+    --portal-secondary: var(--portal-orange);
+    --portal-soft: rgba(56, 153, 0, 0.18);
+    --portal-surface: #242424;
+    --portal-focus: var(--portal-green);
+
+    --portal-orange-hover: #ffa43d;
+    --portal-orange-text: #171717;
+
+    --bs-body-bg: #171717;
+    --bs-body-color: #eeeeee;
+    --bs-heading-color: var(--portal-green);
+    --bs-secondary-color: #cccccc;
+    --bs-border-color: #444444;
+    --bs-link-color: #eeeeee;
+    --bs-link-hover-color: #eeeeee;
+    --bs-link-color-rgb: 238, 238, 238;
+    --bs-link-hover-color-rgb: 238, 238, 238;
+    --bs-primary: var(--portal-green);
+    --bs-primary-rgb: 56, 153, 0;
+}
+
+
+/*Estilos generales*/
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+
+/*Cabecera y pie de página*/
+header,
+footer {
+    background-color: var(--portal-surface);
+}
+
+
+/*Identidad visual de la aplicación*/
+.portal-brand {
+    color: var(--portal-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.portal-brand:hover {
+    color: var(--portal-primary-hover);
+    text-decoration: underline;
+}
+
+
+/*Decoración corporativa del pie de página*/
+.portal-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 85px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 18px;
+}
+
+
+/*Contenido del pie de página*/
+.portal-footer .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+/*Curvas decorativas del pie de página*/
+.portal-footer::before,
+.portal-footer::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    pointer-events: none;
+}
+
+/*Logotipo corporativo del Portal Veterinario*/
+.portal-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: 4px solid var(--portal-green);
+    border-radius: 50%;
+    background-color: var(--portal-orange);
+    color: var(--portal-green);
+    font-size: 1.5rem;
+}
+
+
+/*Logotipo del pie de página*/
+.portal-footer .portal-logo {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+    font-size: 1.15rem;
+}
+
+
+/*La identidad corporativa del pie de página no es un enlace*/
+.portal-footer .portal-brand:hover {
+    text-decoration: none;
+}
+
+/*Curva verde*/
+.portal-footer::before {
+    z-index: 0;
+
+    background: radial-gradient(
+        ellipse 120% 115% at 90% 115%,
+        var(--portal-green) 99%,
+        transparent 100%
+    );
+}
+
+
+/*Curva naranja*/
+.portal-footer::after {
+    z-index: 1;
+
+    background: radial-gradient(
+        ellipse 80% 75% at 100% 100%,
+        var(--portal-orange) 99%,
+        transparent 100%
+    );
+}
+
+
+/*Curvas Bézier en navegadores compatibles*/
+@supports (clip-path: shape(from 0% 0%, line to 100% 100%, close)) {
+
+    .portal-footer::before {
+        background: var(--portal-green);
+
+        clip-path: shape(
+            from 0% 80%,
+            curve to 50% 58% with 20% 99% / 36% 96%,
+            curve to 100% 5% with 67% 5% / 82% 0%,
+            line to 100% 100%,
+            line to 0% 100%,
+            close
+        );
+    }
+
+    .portal-footer::after {
+        background: var(--portal-orange);
+
+        clip-path: shape(
+            from 0% 100%,
+            curve to 50% 86% with 25% 100% / 36% 100%,
+            curve to 100% 28% with 65% 35% / 80% 18%,
+            line to 100% 100%,
+            line to 0% 100%,
+            close
+        );
+    }
+}
+
+
+/*Identidad visual del pie de página*/
+.portal-footer .portal-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+
+/*Texto de copyright del pie de página*/
+.portal-footer small {
+    display: inline-block;
+    color: var(--portal-orange-text) !important;
+    background-color: var(--portal-orange) !important;
+    font-size: clamp(0.75rem, 3vw, 0.875rem);
+    font-weight: 650;
+    text-align: right;
+}
+
+
+/*Adaptación del pie de página a dispositivos móviles*/
+@media (max-width: 767.98px) {
+
+    .portal-footer {
+        min-height: 105px;
+        padding-bottom: 10px;
+    }
+
+    .portal-footer::before {
+        height: 52px;
+        background: var(--portal-green);
+        clip-path: none;
+        border-radius: 0 100% 0 0 / 0 30% 0 0;
+    }
+
+    .portal-footer::after {
+        height: 38px;
+        background: var(--portal-orange);
+        clip-path: none;
+        border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+    }
+
+}
+
+
+/*Personalización de los botones de Bootstrap*/
+.btn-primary {
+    --bs-btn-color: var(--portal-orange-text);
+    --bs-btn-bg: var(--portal-orange);
+    --bs-btn-border-color: var(--portal-orange);
+
+    --bs-btn-hover-color: var(--portal-orange-text);
+    --bs-btn-hover-bg: var(--portal-orange-hover);
+    --bs-btn-hover-border-color: var(--portal-orange-hover);
+
+    --bs-btn-active-color: var(--portal-orange-text);
+    --bs-btn-active-bg: var(--portal-orange-hover);
+    --bs-btn-active-border-color: var(--portal-orange-hover);
+
+    --bs-btn-disabled-color: var(--portal-orange-text);
+    --bs-btn-disabled-bg: var(--portal-orange);
+    --bs-btn-disabled-border-color: var(--portal-orange);
+
+    --bs-btn-focus-shadow-rgb: 255, 133, 0;
+}
+
+
+/*Botones secundarios con contorno*/
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--portal-primary);
+
+    --bs-btn-hover-color: var(--portal-primary-text);
+    --bs-btn-hover-bg: var(--portal-primary);
+    --bs-btn-hover-border-color: var(--portal-primary);
+
+    --bs-btn-active-color: var(--portal-primary-text);
+    --bs-btn-active-bg: var(--portal-primary);
+    --bs-btn-active-border-color: var(--portal-primary);
+
+    --bs-btn-disabled-color: var(--bs-body-color);
+    --bs-btn-disabled-border-color: var(--portal-primary);
+
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+
+/*Adaptación del título de la página de inicio*/
+@media (max-width: 575.98px) {
+
+    .titulo-portada {
+        font-size: 1.75rem;
+    }
+
+}
+
+
+/*Personalización de las tarjetas de Bootstrap*/
+.card {
+    --bs-card-bg: var(--portal-surface);
+    --bs-card-border-color: var(--bs-border-color);
+    --bs-card-color: var(--bs-body-color);
+}
+
+.card h3 {
+    font-weight: 700;
+}
+
+
+/*Títulos de las tarjetas de servicios*/
+#servicios .card h3 {
+    color: var(--bs-body-color);
+}
+
+
+/*Iconos circulares de las tarjetas de servicios*/
+#servicios .card-body > i.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-size: 1.75rem !important;
+    color: #171717 !important;
+    background-color: var(--portal-green);
+}
+
+
+/*Iconos naranjas de vacunas y citas veterinarias*/
+#servicios .card-body > i.bi-vaccine,
+#servicios .card-body > i.bi-calendar-check {
+    background-color: var(--portal-orange);
+}
+
+
+/*Iconos adicionales de Tabler Icons*/
+.bi-paw::before,
+.bi-vaccine::before {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    vertical-align: -0.125em;
+    content: "";
+}
+
+.bi-paw::before {
+    mask-image: url("../img/icons/paw.svg");
+}
+
+.bi-vaccine::before {
+    mask-image: url("../img/icons/vaccine.svg");
+}
+
+
+/*Indicador de foco para teclado*/
+:focus-visible,
+.btn:focus-visible,
+.navbar-toggler:focus-visible {
+    outline: 3px solid var(--portal-focus);
+    outline-offset: 3px;
+}
+
+
+/*Menú lateral de navegación*/
+#menu-principal {
+    --bs-offcanvas-width: min(320px, 85vw);
+    background-color: var(--portal-surface);
+}
+
+#menu-principal .nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+}
+
+#menu-principal .nav-link:hover {
+    background-color: var(--portal-soft);
+    color: var(--bs-body-color);
+}
+
+
+/*Interruptor del modo claro y oscuro*/
+.tema-control {
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.tema-interruptor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 68px;
+    height: 34px;
+    border-radius: 20px;
+    background-color: var(--portal-green);
+    border: 1px solid var(--portal-green);
+}
+
+
+/*Círculo deslizante del interruptor*/
+.tema-interruptor::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+
+/*Iconos del interruptor*/
+.tema-interruptor i {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+}
+
+
+/*Icono del sol cuando está activo el modo claro*/
+#selector-tema:not(:checked) + .tema-interruptor .bi-sun {
+    color: var(--portal-green);
+}
+
+
+/*Desplazamiento del círculo al activar el modo oscuro*/
+#selector-tema:checked + .tema-interruptor::before {
+    transform: translateX(34px);
+}
+
+
+/*Icono de la luna cuando está activo el modo oscuro*/
+#selector-tema:checked + .tema-interruptor .bi-moon-stars {
+    color: var(--portal-green);
+}
+
+
+/*Indicador de foco del interruptor para navegación por teclado*/
+#selector-tema:focus-visible + .tema-interruptor {
+    outline: 3px solid var(--portal-focus);
+    outline-offset: 3px;
+}
+
+
+/*Adaptación de las tarjetas de servicios a móviles*/
+@media (max-width: 575.98px) {
+
+    #servicios .card-body {
+        padding: 1rem !important;
+    }
+
+    #servicios .card h3 {
+        font-size: 1rem;
+    }
+
+    #servicios .card-text {
+        font-size: 0.875rem;
+    }
+
+    #servicios .card-body > i.bi {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem !important;
+    }
+
+}
+
+
+/*Accesibilidad: reducción de animaciones según las preferencias del usuario*/
+@media (prefers-reduced-motion: reduce) {
+
+    .tema-interruptor::before {
+        transition: none;
+    }
+
+}
+
+/*Alternancia de colores de los servicios en móvil y escritorio*/
+@media (max-width: 767.98px), (min-width: 1200px) {
+
+    #servicios .card-body > i.bi-calendar-check {
+        background-color: var(--portal-green);
+    }
+
+    #servicios .card-body > i.bi-shield-check {
+        background-color: var(--portal-orange);
+    }
+
+}
+
+/*Avatar del usuario autenticado*/
+.portal-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--portal-green);
+    color: var(--portal-primary-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
