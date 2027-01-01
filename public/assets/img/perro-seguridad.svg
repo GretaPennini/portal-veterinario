@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 85 360 245">
+
+    <!-- Sombra -->
+    <ellipse cx="180" cy="310" rx="106" ry="12"
+             fill="#000000" opacity=".2"/>
+
+    <!-- Traje -->
+    <path d="M85 300 Q85 213 135 205 L225 205
+             Q275 213 275 300Z"
+          fill="#30343b" stroke="#111111" stroke-width="4"/>
+
+    <!-- Camisa -->
+    <path d="M145 208 L180 280 L215 208Z"
+          fill="#ffffff"/>
+
+    <!-- Corbata verde -->
+    <path d="M173 224 L187 224 L192 267
+             L180 280 L168 267Z"
+          fill="#389900"/>
+
+    <path d="M152 207 L180 225 L172 239Z"
+          fill="#e1e1e1"/>
+
+    <path d="M208 207 L180 225 L188 239Z"
+          fill="#e1e1e1"/>
+
+    <!-- Orejas -->
+    <path d="M127 119 Q84 88 71 132
+             Q61 182 107 203 L133 166Z"
+          fill="#79502e" stroke="#432e20" stroke-width="4"/>
+
+    <path d="M233 119 Q276 88 289 132
+             Q299 182 253 203 L227 166Z"
+          fill="#79502e" stroke="#432e20" stroke-width="4"/>
+
+    <!-- Cabeza -->
+    <ellipse cx="180" cy="163" rx="76" ry="68"
+             fill="#c9955b" stroke="#80512c" stroke-width="4"/>
+
+    <path d="M163 103 Q180 93 197 103
+             L205 170 L155 170Z"
+          fill="#eed0a6"/>
+
+    <!-- Hocico -->
+    <ellipse cx="180" cy="191" rx="46" ry="31"
+             fill="#f3d9b6"/>
+
+    <!-- Nariz -->
+    <path d="M165 177 Q180 168 195 177
+             Q191 192 180 192 Q169 192 165 177"
+          fill="#202020"/>
+
+    <!-- Expresión seria -->
+    <path d="M152 207 Q180 197 208 207"
+          fill="none" stroke="#4b352a"
+          stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Gafas de sol -->
+    <path d="M106 139 L254 139"
+          stroke="#121212" stroke-width="8"/>
+
+    <rect x="113" y="131" width="62" height="35" rx="10"
+          fill="#101214" stroke="#42454b" stroke-width="3"/>
+
+    <rect x="185" y="131" width="62" height="35" rx="10"
+          fill="#101214" stroke="#42454b" stroke-width="3"/>
+
+    <!-- Reflejos de las gafas -->
+    <path d="M125 138 L142 138 L128 153"
+          fill="none" stroke="#777c82" stroke-width="3"/>
+
+    <path d="M197 138 L214 138 L200 153"
+          fill="none" stroke="#777c82" stroke-width="3"/>
+
+    <!-- Auricular de seguridad -->
+    <rect x="254" y="171" width="9" height="17" rx="4"
+          fill="#222222"/>
+
+    <path d="M260 187 Q276 205 256 216"
+          fill="none" stroke="#9d9d9d" stroke-width="3"/>
+
+    <!-- Insignia corporativa -->
+    <circle cx="238" cy="241" r="13"
+            fill="#ff8500" stroke="#389900" stroke-width="4"/>
+
+    <!-- Huella de la insignia -->
+    <g fill="#389900">
+        <ellipse cx="238" cy="245" rx="4" ry="3"/>
+        <circle cx="233" cy="240" r="2"/>
+        <circle cx="237" cy="236" r="2"/>
+        <circle cx="242" cy="237" r="2"/>
+        <circle cx="245" cy="241" r="2"/>
+    </g>
+
+    <!-- Brazos cruzados -->
+    <path d="M98 254 Q102 239 122 248
+             L230 280 Q244 287 235 299 L124 281Z"
+          fill="#393e46" stroke="#161616" stroke-width="3"/>
+
+    <ellipse cx="234" cy="289" rx="20" ry="13"
+             fill="#c9955b" transform="rotate(15 234 289)"/>
+
+    <path d="M262 254 Q258 239 238 248
+             L130 280 Q116 287 125 299 L236 281Z"
+          fill="#393e46" stroke="#161616" stroke-width="3"/>
+
+    <ellipse cx="128" cy="289" rx="20" ry="13"
+             fill="#c9955b" transform="rotate(-15 128 289)"/>
+
+</svg>

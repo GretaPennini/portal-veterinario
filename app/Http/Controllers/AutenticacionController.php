@@ -81,7 +81,7 @@ class AutenticacionController extends Controller
         $request->session()->regenerate();
 
         // Redirigir al usuario
-        return redirect()->intended(route('inicio'));
+        return redirect()->intended(route('panel'));
     }
 
     // Mostrar el formulario de registro

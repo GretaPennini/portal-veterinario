@@ -151,7 +151,7 @@ class AutenticacionTest extends TestCase
         $this->post(route('login.procesar'), [
             'email' => $usuario->email,
             'password' => 'password',
-        ])->assertRedirect(route('inicio'));
+        ])->assertRedirect(route('panel'));
 
         $this->assertAuthenticatedAs($usuario);
 
@@ -256,7 +256,7 @@ class AutenticacionTest extends TestCase
             'email' => $usuario->email,
             'password' => 'password',
             'remember' => '1',
-        ])->assertRedirect(route('inicio'));
+        ])->assertRedirect(route('panel'));
 
         $this->assertAuthenticatedAs($usuario);
 
