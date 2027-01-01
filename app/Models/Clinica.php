@@ -94,4 +94,24 @@ class Clinica extends Model
             'id_clinica'
         );
     }
+
+    // Una clínica puede tener varios productos en su tienda
+    public function productos(): HasMany
+    {
+        return $this->hasMany(
+            Producto::class,
+            'id_clinica',
+            'id_clinica'
+        );
+    }
+
+    // Una clínica puede recibir varios pedidos
+    public function pedidos(): HasMany
+    {
+        return $this->hasMany(
+            Pedido::class,
+            'id_clinica',
+            'id_clinica'
+        );
+    }
 }

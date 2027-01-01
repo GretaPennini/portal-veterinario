@@ -47,6 +47,16 @@ class Producto extends Model
         );
     }
 
+    // Cada producto pertenece a una clínica
+    public function clinica(): BelongsTo
+    {
+        return $this->belongsTo(
+            Clinica::class,
+            'id_clinica',
+            'id_clinica'
+        );
+    }
+
     // Un producto puede aparecer en varios detalles de pedido
     public function detallesPedido(): HasMany
     {

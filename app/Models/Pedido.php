@@ -41,6 +41,16 @@ class Pedido extends Model
         );
     }
 
+    // Cada pedido pertenece a una clínica
+    public function clinica(): BelongsTo
+    {
+        return $this->belongsTo(
+            Clinica::class,
+            'id_clinica',
+            'id_clinica'
+        );
+    }
+
     // Un pedido puede contener varios detalles
     public function detalles(): HasMany
     {

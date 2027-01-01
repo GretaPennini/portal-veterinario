@@ -85,8 +85,10 @@ Table usuarios {
   contrasena varchar(255) [not null]
   telefono varchar(20)
   direccion varchar(200)
+  fotografia varchar(255)
   fecha_registro datetime [default: `CURRENT_TIMESTAMP`]
   activo boolean [not null, default: true]
+  remember_token varchar(100)
 }
 
 
@@ -319,6 +321,7 @@ Table categorias {
 Table productos {
   id_producto int [pk, increment]
   id_categoria int [not null]
+  id_clinica int [not null]
   nombre varchar(100) [not null]
   descripcion text
   precio decimal(10,2) [not null]
@@ -330,6 +333,7 @@ Table productos {
 Table pedidos {
   id_pedido int [pk, increment]
   id_usuario int [not null]
+  id_clinica int [not null]
   fecha_pedido datetime [default: `CURRENT_TIMESTAMP`]
   total decimal(10,2) [not null]
   direccion_envio varchar(255)
@@ -424,6 +428,8 @@ Ref: log_accesos.id_historial >? historial_clinico.id_historial
 //Tienda online
 
 Ref: productos.id_categoria > categorias.id_categoria
+Ref: productos.id_clinica > clinicas.id_clinica
 Ref: pedidos.id_usuario > usuarios.id_usuario
+Ref: pedidos.id_clinica > clinicas.id_clinica
 Ref: detalles_pedido.id_pedido > pedidos.id_pedido
 Ref: detalles_pedido.id_producto > productos.id_producto
