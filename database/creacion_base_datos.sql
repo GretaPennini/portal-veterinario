@@ -19,8 +19,10 @@ CREATE TABLE `usuarios` (
   `contrasena` varchar(255) NOT NULL,
   `telefono` varchar(20),
   `direccion` varchar(200),
+  `fotografia` varchar(255),
   `fecha_registro` datetime DEFAULT (CURRENT_TIMESTAMP),
-  `activo` boolean NOT NULL DEFAULT true
+  `activo` boolean NOT NULL DEFAULT true,
+  `remember_token` varchar(100)
 );
 
 CREATE TABLE `clinicas` (
@@ -172,6 +174,14 @@ CREATE TABLE `notificaciones` (
   `leida` boolean NOT NULL DEFAULT false
 );
 
+CREATE TABLE `preferencias_notificaciones` (
+  `id_preferencia` int PRIMARY KEY AUTO_INCREMENT,
+  `id_usuario` int NOT NULL,
+  `tipo` varchar(40) NOT NULL,
+  `antelacion_horas` smallint unsigned NOT NULL DEFAULT 0,
+  `activo` boolean NOT NULL DEFAULT true
+);
+
 CREATE TABLE `log_accesos` (
   `id_log` int PRIMARY KEY AUTO_INCREMENT,
   `id_usuario` int NOT NULL,
@@ -193,6 +203,7 @@ CREATE TABLE `categorias` (
 CREATE TABLE `productos` (
   `id_producto` int PRIMARY KEY AUTO_INCREMENT,
   `id_categoria` int NOT NULL,
+  `id_clinica` int NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `descripcion` text,
   `precio` decimal(10,2) NOT NULL,
@@ -204,6 +215,7 @@ CREATE TABLE `productos` (
 CREATE TABLE `pedidos` (
   `id_pedido` int PRIMARY KEY AUTO_INCREMENT,
   `id_usuario` int NOT NULL,
+  `id_clinica` int NOT NULL,
   `fecha_pedido` datetime DEFAULT (CURRENT_TIMESTAMP),
   `total` decimal(10,2) NOT NULL,
   `direccion_envio` varchar(255),
@@ -227,6 +239,8 @@ CREATE UNIQUE INDEX `permisos_clinicas_index_2` ON `permisos_clinicas` (`id_masc
 CREATE INDEX `citas_index_3` ON `citas` (`id_veterinario`, `fecha_hora`);
 
 CREATE UNIQUE INDEX `detalles_pedido_index_4` ON `detalles_pedido` (`id_pedido`, `id_producto`);
+
+CREATE UNIQUE INDEX `uq_preferencias_usuario_tipo_horas` ON `preferencias_notificaciones` (`id_usuario`, `tipo`, `antelacion_horas`);
 
 ALTER TABLE `usuarios` ADD FOREIGN KEY (`id_rol`) REFERENCES `roles` (`id_rol`);
 
@@ -288,8 +302,14 @@ ALTER TABLE `log_accesos` ADD FOREIGN KEY (`id_historial`) REFERENCES `historial
 
 ALTER TABLE `productos` ADD FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`);
 
+ALTER TABLE `productos` ADD FOREIGN KEY (`id_clinica`) REFERENCES `clinicas` (`id_clinica`);
+
 ALTER TABLE `pedidos` ADD FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
+
+ALTER TABLE `pedidos` ADD FOREIGN KEY (`id_clinica`) REFERENCES `clinicas` (`id_clinica`);
 
 ALTER TABLE `detalles_pedido` ADD FOREIGN KEY (`id_pedido`) REFERENCES `pedidos` (`id_pedido`);
 
 ALTER TABLE `detalles_pedido` ADD FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`);
+
+ALTER TABLE `preferencias_notificaciones` ADD FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE CASCADE;

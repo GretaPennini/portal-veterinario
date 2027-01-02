@@ -3,7 +3,7 @@
     'variante' => 'primary'
 ])
 
-<!-- Botón reutilizable -->
+<!--Botón reutilizable-->
 <button type="{{ $tipo }}"
         {{ $attributes->class(['btn', 'btn-' . $variante, 'rounded-pill']) }}>
 

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class RolSeeder extends Seeder
 {
-    // Insertar los roles iniciales del portal veterinario.
+    //Insertar los roles iniciales del portal veterinario.
     public function run(): void
     {
         $roles = [

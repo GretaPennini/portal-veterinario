@@ -2,7 +2,7 @@
     'tipo' => 'success'
 ])
 
-<!-- Mensaje informativo reutilizable -->
+<!--Mensaje informativo reutilizable-->
 <div class="alert alert-{{ $tipo }}"
      role="{{ in_array($tipo, ['danger', 'warning']) ? 'alert' : 'status' }}">
 

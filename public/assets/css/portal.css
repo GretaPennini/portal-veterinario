@@ -122,6 +122,7 @@ footer {
     pointer-events: none;
 }
 
+
 /*Logotipo corporativo del Portal Veterinario*/
 .portal-logo {
     display: inline-flex;
@@ -152,6 +153,7 @@ footer {
     text-decoration: none;
 }
 
+
 /*Curva verde*/
 .portal-footer::before {
     z-index: 0;
@@ -181,7 +183,6 @@ footer {
 
     .portal-footer::before {
         background: var(--portal-green);
-
         clip-path: shape(
             from 0% 80%,
             curve to 50% 58% with 20% 99% / 36% 96%,
@@ -194,7 +195,6 @@ footer {
 
     .portal-footer::after {
         background: var(--portal-orange);
-
         clip-path: shape(
             from 0% 100%,
             curve to 50% 86% with 25% 100% / 36% 100%,
@@ -334,11 +334,6 @@ footer {
 }
 
 
-/*Iconos naranjas de vacunas y citas veterinarias*/
-#servicios .card-body > i.bi-vaccine,
-#servicios .card-body > i.bi-calendar-check {
-    background-color: var(--portal-orange);
-}
 
 
 /*Iconos adicionales de Tabler Icons*/
@@ -489,15 +484,517 @@ footer {
 
 }
 
-/*Alternancia de colores de los servicios en móvil y escritorio*/
-@media (max-width: 767.98px), (min-width: 1200px) {
 
-    #servicios .card-body > i.bi-calendar-check {
+
+
+/*Avatar del usuario autenticado*/
+.portal-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--portal-green);
+    color: var(--portal-primary-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+
+/*Imagen del avatar del usuario*/
+.portal-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/*PERFIL PERSONAL DEL USUARIO*/
+
+
+/*Contenedor principal del perfil*/
+.perfil-contenedor {
+    max-width: 950px;
+}
+
+
+/*Cabecera personalizada del perfil*/
+.perfil-cabecera {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 220px;
+    padding: 5.5rem 2rem 1.75rem;
+    background-color: var(--portal-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+}
+
+
+/*Curvas decorativas corporativas*/
+.perfil-cabecera::before,
+.perfil-cabecera::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.perfil-cabecera::before {
+    height: 105px;
+    background-color: var(--portal-green);
+    clip-path: ellipse(95% 100% at 20% 0%);
+}
+
+.perfil-cabecera::after {
+    height: 70px;
+    background-color: var(--portal-orange);
+    clip-path: ellipse(85% 100% at 25% 0%);
+}
+
+
+/*Logotipo corporativo como marca de agua*/
+.perfil-cabecera .perfil-marca-agua {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    transform: translateY(-30%);
+    width: 145px;
+    height: 145px;
+    border-width: 14px;
+    font-size: 5.15rem;
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/*Avatar ampliado de la cabecera del perfil*/
+.perfil-avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    border: 4px solid var(--portal-surface);
+}
+
+
+/*Adaptación de nombres largos*/
+.perfil-nombre {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+
+/*Botón de acceso al cambio de fotografía*/
+.perfil-camara {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*Menú de navegación del perfil*/
+.perfil-nav .nav-link {
+    color: var(--bs-body-color);
+    background-color: var(--portal-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    font-weight: 600;
+    padding: 0.85rem 0.5rem;
+}
+
+.perfil-nav .nav-link:hover {
+    background-color: var(--portal-soft);
+    border-color: var(--portal-green);
+}
+
+.perfil-nav .nav-link.active {
+    background-color: var(--portal-green);
+    border-color: var(--portal-green);
+    color: var(--portal-primary-text);
+}
+
+
+/*Contenido de los apartados del perfil*/
+.perfil-contenido {
+    background-color: var(--portal-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+}
+
+
+/*Visualización de los datos personales*/
+.perfil-dato {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+
+/*Vista previa de la fotografía seleccionada*/
+.perfil-previsualizacion {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--portal-green);
+}
+
+
+/*Adaptación del perfil a dispositivos móviles*/
+@media (max-width: 575.98px) {
+
+    .perfil-cabecera {
+        min-height: 190px;
+        padding: 4.5rem 1rem 1.25rem;
+    }
+
+    .perfil-avatar {
+        width: 78px;
+        height: 78px;
+        font-size: 1.5rem;
+    }
+
+    .perfil-cabecera .perfil-marca-agua {
+        width: 100px;
+        height: 100px;
+        border-width: 9px;
+        font-size: 3.5rem;
+        right: 0.5rem;
+        opacity: 0.12;
+    }
+
+    .perfil-nav .nav-link {
+        font-size: 0.85rem;
+    }
+
+}
+
+/*Alternancia automática de colores en las tarjetas de servicios*/
+
+/*Una columna: dispositivos móviles*/
+#servicios .row > div:nth-child(odd) .card-body > i.bi {
+    background-color: var(--portal-green);
+}
+
+#servicios .row > div:nth-child(even) .card-body > i.bi {
+    background-color: var(--portal-orange);
+}
+
+
+/*Dos columnas: dispositivos medianos*/
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    #servicios .row > div:nth-child(4n+1) .card-body > i.bi,
+    #servicios .row > div:nth-child(4n+4) .card-body > i.bi {
         background-color: var(--portal-green);
     }
 
-    #servicios .card-body > i.bi-shield-check {
+    #servicios .row > div:nth-child(4n+2) .card-body > i.bi,
+    #servicios .row > div:nth-child(4n+3) .card-body > i.bi {
         background-color: var(--portal-orange);
     }
 
+}
+
+
+/*Cuatro columnas: pantallas grandes*/
+@media (min-width: 1200px) {
+
+    #servicios .row > div:nth-child(8n+1) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+3) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+6) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+8) .card-body > i.bi {
+        background-color: var(--portal-green);
+    }
+
+    #servicios .row > div:nth-child(8n+2) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+4) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+5) .card-body > i.bi,
+    #servicios .row > div:nth-child(8n+7) .card-body > i.bi {
+        background-color: var(--portal-orange);
+    }
+
+}
+
+
+
+/*PERSONALIZACIÓN DE LA APARIENCIA DEL ÁREA PRIVADA*/
+
+
+/*Apariencia corporativa predeterminada*/
+[data-portal-usuario],
+[data-muestra-apariencia="corporativo"] {
+    --apariencia-primario: #389900;
+    --apariencia-secundario: #ff8500;
+    --apariencia-texto: #171717;
+}
+
+
+/*Apariencia Océano*/
+[data-portal-apariencia="oceano"],
+[data-muestra-apariencia="oceano"] {
+    --apariencia-primario: #2878b5;
+    --apariencia-secundario: #42c7c7;
+    --apariencia-texto: #ffffff;
+}
+
+
+/*Apariencia Lavanda*/
+[data-portal-apariencia="lavanda"],
+[data-muestra-apariencia="lavanda"] {
+    --apariencia-primario: #9466c5;
+    --apariencia-secundario: #d6a5e5;
+    --apariencia-texto: #171717;
+}
+
+
+/*Apariencia Coral*/
+[data-portal-apariencia="coral"],
+[data-muestra-apariencia="coral"] {
+    --apariencia-primario: #ce596c;
+    --apariencia-secundario: #ffac80;
+    --apariencia-texto: #171717;
+}
+
+
+/*Personalización de las curvas del perfil*/
+[data-portal-usuario] .perfil-cabecera::before {
+    background-color: var(--apariencia-primario);
+}
+
+[data-portal-usuario] .perfil-cabecera::after {
+    background-color: var(--apariencia-secundario);
+}
+
+
+/*Personalización del avatar del perfil*/
+[data-portal-usuario] .perfil-avatar {
+    background-color: var(--apariencia-primario);
+    color: var(--apariencia-texto);
+}
+
+
+/*Personalización de la pestaña activa*/
+[data-portal-usuario] .perfil-nav .nav-link.active {
+    background-color: var(--apariencia-primario);
+    border-color: var(--apariencia-primario);
+    color: var(--apariencia-texto);
+}
+
+
+/*Personalización de los botones del área privada*/
+[data-portal-usuario] .btn-primary {
+    --bs-btn-color: #171717;
+    --bs-btn-bg: var(--apariencia-secundario);
+    --bs-btn-border-color: var(--apariencia-secundario);
+
+    --bs-btn-hover-color: #171717;
+    --bs-btn-hover-bg: var(--apariencia-secundario);
+    --bs-btn-hover-border-color: var(--apariencia-primario);
+
+    --bs-btn-active-color: #171717;
+    --bs-btn-active-bg: var(--apariencia-secundario);
+    --bs-btn-active-border-color: var(--apariencia-primario);
+}
+
+
+/*Decoración de la cabecera de los paneles privados*/
+.panel-cabecera h1 {
+    color: var(--apariencia-primario);
+}
+
+
+/*Tarjetas de selección de apariencia*/
+.apariencia-opcion {
+    display: block;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    background-color: var(--bs-body-bg);
+    cursor: pointer;
+}
+
+.apariencia-opcion:hover {
+    border-color: var(--apariencia-primario);
+}
+
+.apariencia-opcion:has(input:checked) {
+    outline: 2px solid var(--apariencia-primario);
+    outline-offset: 2px;
+}
+
+
+/*Muestra de la combinación de colores*/
+.apariencia-muestra {
+    height: 80px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--apariencia-primario) 50%,
+        var(--apariencia-secundario) 50%
+    );
+}
+
+
+/*Indicador de selección de apariencia*/
+.apariencia-opcion .form-check-input:checked {
+    background-color: var(--apariencia-primario);
+    border-color: var(--apariencia-primario);
+}
+
+
+
+/*Colores de los títulos según la apariencia seleccionada*/
+
+/*Colores adaptados al modo claro*/
+[data-portal-usuario] {
+    --apariencia-titulo: #286e00;
+}
+
+[data-portal-apariencia="oceano"] {
+    --apariencia-titulo: #21669c;
+}
+
+[data-portal-apariencia="lavanda"] {
+    --apariencia-titulo: #7545a5;
+    --apariencia-texto: #000000;
+}
+
+[data-portal-apariencia="coral"] {
+    --apariencia-titulo: #ad4055;
+    --apariencia-texto: #000000;
+}
+
+
+/*Colores adaptados al modo oscuro*/
+[data-bs-theme="dark"] [data-portal-usuario] {
+    --apariencia-titulo: #72c83b;
+}
+
+[data-bs-theme="dark"] [data-portal-apariencia="oceano"] {
+    --apariencia-titulo: #62c6ed;
+}
+
+[data-bs-theme="dark"] [data-portal-apariencia="lavanda"] {
+    --apariencia-titulo: #d6a5e5;
+}
+
+[data-bs-theme="dark"] [data-portal-apariencia="coral"] {
+    --apariencia-titulo: #ff9aab;
+}
+
+
+/*Personalización de los títulos del área privada*/
+[data-portal-usuario] :is(h1, h2, h3, h4, h5, h6, legend) {
+    color: var(--apariencia-titulo);
+}
+
+
+/*Personalización del nombre del perfil*/
+[data-portal-usuario] .perfil-nombre h1 {
+    color: var(--apariencia-titulo) !important;
+}
+
+
+/*Personalización de los botones secundarios*/
+[data-portal-usuario] .btn-outline-primary {
+    --bs-btn-border-color: var(--apariencia-primario);
+    --bs-btn-hover-bg: var(--apariencia-primario);
+    --bs-btn-hover-border-color: var(--apariencia-primario);
+    --bs-btn-hover-color: var(--apariencia-texto);
+    --bs-btn-active-bg: var(--apariencia-primario);
+    --bs-btn-active-border-color: var(--apariencia-primario);
+    --bs-btn-active-color: var(--apariencia-texto);
+}
+
+
+/*Personalización de los indicadores de foco*/
+[data-portal-usuario] :focus-visible {
+    outline-color: var(--apariencia-titulo);
+}
+
+[data-portal-usuario] .form-control:focus {
+    border-color: var(--apariencia-titulo);
+    box-shadow: none;
+}
+
+
+/*Personalización de la vista previa de la fotografía*/
+[data-portal-usuario] .perfil-previsualizacion {
+    border-color: var(--apariencia-primario);
+}
+
+/* ==================================================
+   PREFERENCIAS DE NOTIFICACIONES
+   ================================================== */
+
+/* Tabla de recordatorios programados */
+
+.tabla-notificaciones {
+    min-width: 580px;
+}
+
+.tabla-notificaciones th,
+.tabla-notificaciones td {
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+}
+
+/* Casillas de selección */
+
+.tabla-notificaciones .form-check-input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Opciones de notificaciones inmediatas */
+
+.opcion-notificacion {
+    background-color: var(--bs-body-bg);
+    transition: border-color 0.2s ease;
+}
+
+.opcion-notificacion:hover {
+    border-color: var(--apariencia-primario, #398e00) !important;
+}
+
+.opcion-notificacion .form-check-input,
+.opcion-notificacion .form-check-label {
+    cursor: pointer;
+}
+
+/* Adaptación de los controles al tema personalizado */
+
+.tabla-notificaciones .form-check-input:checked,
+.opcion-notificacion .form-check-input:checked {
+    background-color: var(--apariencia-primario, #398e00);
+    border-color: var(--apariencia-primario, #398e00);
+}
+
+.tabla-notificaciones .form-check-input:focus,
+.opcion-notificacion .form-check-input:focus {
+    border-color: var(--apariencia-primario, #398e00);
+    box-shadow: none;
+    outline: 2px solid var(--apariencia-primario, #398e00);
+    outline-offset: 3px;
 }

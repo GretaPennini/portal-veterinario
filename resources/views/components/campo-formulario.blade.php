@@ -5,7 +5,7 @@
     'icono' => null
 ])
 
-<!-- Campo reutilizable de formulario -->
+<!--Campo reutilizable de formulario-->
 <div class="mb-3">
 
     <label for="{{ $nombre }}" class="form-label">
@@ -16,19 +16,16 @@
 
     <div class="input-group has-validation">
 
-        <!-- Icono opcional -->
+        <!--Icono opcional-->
         @if ($icono)
 
             <span class="input-group-text">
-
-                <i class="bi bi-{{ $icono }}"
-                   aria-hidden="true"></i>
-
+                <i class="bi bi-{{ $icono }}" aria-hidden="true"></i>
             </span>
 
         @endif
 
-        <!-- Campo de entrada -->
+        <!--Campo de entrada-->
         <input type="{{ $tipo }}"
                id="{{ $nombre }}"
                name="{{ $nombre }}"
@@ -47,10 +44,10 @@
                    'is-invalid' => $errors->has($nombre)
                ]) }}>
 
-        <!-- Contenido adicional del campo -->
+        <!--Contenido adicional del campo-->
         {{ $slot }}
 
-        <!-- Mensajes de validación -->
+        <!--Mensajes de validación-->
         @error($nombre)
 
             <div class="invalid-feedback"
