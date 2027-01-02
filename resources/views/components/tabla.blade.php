@@ -2,7 +2,7 @@
     'titulo' => 'Tabla de datos'
 ])
 
-<!-- Tabla adaptable reutilizable -->
+<!--Tabla adaptable reutilizable-->
 <div class="table-responsive"
      tabindex="0"
      role="region"
@@ -19,5 +19,4 @@
         {{ $slot }}
 
     </table>
-
 </div>

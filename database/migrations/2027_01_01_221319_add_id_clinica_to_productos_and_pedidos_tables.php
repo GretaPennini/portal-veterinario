@@ -7,17 +7,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Incorporar las relaciones de la tienda con las clínicas.
+    //Incorporar las relaciones de la tienda con las clínicas.
     public function up(): void
     {
-        // Evitar asignar productos o pedidos existentes a una clínica incorrecta.
+        //Evitar asignar productos o pedidos existentes a una clínica incorrecta.
         if (DB::table('productos')->exists() || DB::table('pedidos')->exists()) {
             throw new \RuntimeException(
                 'Existen productos o pedidos que deben asignarse a una clínica antes de ejecutar esta migración.'
             );
         }
 
-        // Relacionar cada producto con su clínica.
+        //Relacionar cada producto con su clínica.
         Schema::table('productos', function (Blueprint $table) {
 
             $table->integer('id_clinica')->after('id_categoria');
@@ -28,7 +28,7 @@ return new class extends Migration
 
         });
 
-        // Relacionar cada pedido con su clínica.
+        //Relacionar cada pedido con su clínica.
         Schema::table('pedidos', function (Blueprint $table) {
 
             $table->integer('id_clinica')->after('id_usuario');
@@ -40,7 +40,7 @@ return new class extends Migration
         });
     }
 
-    // Deshacer las modificaciones de la tienda.
+    //Deshacer las modificaciones de la tienda.
     public function down(): void
     {
         Schema::table('pedidos', function (Blueprint $table) {

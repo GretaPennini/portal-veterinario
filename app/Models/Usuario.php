@@ -13,16 +13,16 @@ class Usuario extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'usuarios';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_usuario';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'nombre',
         'apellidos',
@@ -32,13 +32,13 @@ class Usuario extends Authenticatable
         'direccion',
     ];
 
-    // Campos sensibles que no deben aparecer al serializar el modelo
+    //Campos sensibles que no deben aparecer al serializar el modelo
     protected $hidden = [
         'contrasena',
         'remember_token',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -48,13 +48,13 @@ class Usuario extends Authenticatable
         ];
     }
 
-    // Campo utilizado por Laravel para autenticar al usuario
+    //Campo utilizado por Laravel para autenticar al usuario
     public function getAuthPasswordName(): string
     {
         return 'contrasena';
     }
 
-    // Cada usuario pertenece a un rol
+    //Cada usuario pertenece a un rol
     public function rol(): BelongsTo
     {
         return $this->belongsTo(
@@ -64,7 +64,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede formar parte del personal de varias clínicas
+    //Un usuario puede formar parte del personal de varias clínicas
     public function personalClinica(): HasMany
     {
         return $this->hasMany(
@@ -74,7 +74,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede tener un registro como veterinario
+    //Un usuario puede tener un registro como veterinario
     public function veterinario(): HasOne
     {
         return $this->hasOne(
@@ -84,7 +84,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede tener varias mascotas
+    //Un usuario puede tener varias mascotas
     public function mascotas(): HasMany
     {
         return $this->hasMany(
@@ -94,7 +94,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede otorgar varios permisos de acceso
+    //Un usuario puede otorgar varios permisos de acceso
     public function permisosOtorgados(): HasMany
     {
         return $this->hasMany(
@@ -104,7 +104,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede recibir varias notificaciones
+    //Un usuario puede recibir varias notificaciones
     public function notificaciones(): HasMany
     {
         return $this->hasMany(
@@ -114,7 +114,17 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede generar varios registros de acceso
+    //Un usuario puede configurar varias preferencias de notificaciones
+    public function preferenciasNotificaciones(): HasMany
+    {
+        return $this->hasMany(
+            PreferenciaNotificacion::class,
+            'id_usuario',
+            'id_usuario'
+        );
+    }
+
+    //Un usuario puede generar varios registros de acceso
     public function logAccesos(): HasMany
     {
         return $this->hasMany(
@@ -124,7 +134,7 @@ class Usuario extends Authenticatable
         );
     }
 
-    // Un usuario puede realizar varios pedidos
+    //Un usuario puede realizar varios pedidos
     public function pedidos(): HasMany
     {
         return $this->hasMany(

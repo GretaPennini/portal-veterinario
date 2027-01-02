@@ -14,12 +14,12 @@ use Tests\TestCase;
 
 class ModeloDatosTest extends TestCase
 {
-    // Preparar una base de datos independiente para las pruebas.
+    //Preparar una base de datos independiente para las pruebas.
     protected function setUp(): void
     {
         parent::setUp();
 
-        // Comprobar que no se utiliza la base de datos habitual.
+        //Comprobar que no se utiliza la base de datos habitual.
         $this->assertSame('sqlite', config('database.default'));
 
         $this->assertSame(
@@ -27,13 +27,13 @@ class ModeloDatosTest extends TestCase
             DB::connection()->getDatabaseName()
         );
 
-        // Ejecutar las migraciones y cargar los roles.
+        //Ejecutar las migraciones y cargar los roles.
         $this->artisan('migrate')->assertExitCode(0);
 
         $this->seed(RolSeeder::class);
     }
 
-    // Comprobar que cada clínica tiene productos y pedidos independientes.
+    //Comprobar que cada clínica tiene productos y pedidos independientes.
     public function test_productos_y_pedidos_pertenecen_a_su_clinica(): void
     {
         $clinicaA = Clinica::create([
@@ -50,7 +50,7 @@ class ModeloDatosTest extends TestCase
             'nombre' => 'Alimentación',
         ]);
 
-        // Crear un producto para cada clínica.
+        //Crear un producto para cada clínica.
         $productoA = $clinicaA->productos()->create([
             'id_categoria' => $categoria->id_categoria,
             'nombre' => 'Pienso',
@@ -65,7 +65,7 @@ class ModeloDatosTest extends TestCase
             'stock' => 5,
         ]);
 
-        // Comprobar las relaciones de los productos.
+        //Comprobar las relaciones de los productos.
         $this->assertTrue($productoA->clinica->is($clinicaA));
         $this->assertTrue($productoB->clinica->is($clinicaB));
 
@@ -76,7 +76,7 @@ class ModeloDatosTest extends TestCase
             $clinicaA->productos->contains($productoB)
         );
 
-        // Crear un propietario y un pedido en cada clínica.
+        //Crear un propietario y un pedido en cada clínica.
         $usuario = Usuario::factory()->create();
 
         $pedidoA = new Pedido();
@@ -93,7 +93,7 @@ class ModeloDatosTest extends TestCase
         $pedidoB->total = 18;
         $pedidoB->save();
 
-        // Comprobar las relaciones de los pedidos.
+        //Comprobar las relaciones de los pedidos.
         $this->assertTrue($pedidoA->clinica->is($clinicaA));
         $this->assertTrue($pedidoB->clinica->is($clinicaB));
 
@@ -107,7 +107,7 @@ class ModeloDatosTest extends TestCase
         $this->assertCount(2, $usuario->pedidos);
     }
 
-    // Impedir que un producto pertenezca a una clínica inexistente.
+    //Impedir que un producto pertenezca a una clínica inexistente.
     public function test_producto_no_admite_clinica_inexistente(): void
     {
         $categoria = Categoria::create([
@@ -128,7 +128,7 @@ class ModeloDatosTest extends TestCase
         $producto->save();
     }
 
-    // Impedir que un pedido pertenezca a una clínica inexistente.
+    //Impedir que un pedido pertenezca a una clínica inexistente.
     public function test_pedido_no_admite_clinica_inexistente(): void
     {
         $usuario = Usuario::factory()->create();
@@ -144,15 +144,15 @@ class ModeloDatosTest extends TestCase
         $pedido->save();
     }
 
-    // Comprobar que la fotografía del usuario es opcional.
+    //Comprobar que la fotografía del usuario es opcional.
     public function test_fotografia_de_usuario_opcional(): void
     {
         $usuario = Usuario::factory()->create();
 
-        // El usuario puede existir sin fotografía.
+        //El usuario puede existir sin fotografía.
         $this->assertNull($usuario->refresh()->fotografia);
 
-        // Almacenar la ruta de una fotografía de prueba.
+        //Almacenar la ruta de una fotografía de prueba.
         $usuario->fotografia = 'perfiles/prueba.webp';
 
         $usuario->save();
@@ -162,7 +162,7 @@ class ModeloDatosTest extends TestCase
             $usuario->refresh()->fotografia
         );
 
-        // El usuario puede eliminar su fotografía.
+        //El usuario puede eliminar su fotografía.
         $usuario->fotografia = null;
 
         $usuario->save();

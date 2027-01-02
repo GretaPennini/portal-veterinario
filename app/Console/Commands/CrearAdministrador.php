@@ -16,44 +16,37 @@ use Illuminate\Support\Str;
 #[Description('Crear el administrador inicial del Portal Veterinario')]
 class CrearAdministrador extends Command
 {
-    // Ejecutar el comando de creación del administrador
+    //Ejecutar el comando de creación del administrador
     public function handle(): int
     {
-        // Obtener el rol de administrador
+        //Obtener el rol de administrador
         $rol = Rol::where('nombre', 'Administrador')->first();
 
         if (!$rol) {
-
             $this->error('El rol Administrador no existe en la base de datos.');
-
             return self::FAILURE;
         }
 
-        // Comprobar si ya existe un administrador
+        //Comprobar si ya existe un administrador
         if (Usuario::where('id_rol', $rol->id_rol)->exists()) {
-
             $this->warn('Ya existe un administrador en el portal.');
-
             return self::FAILURE;
         }
 
         $this->info('Creación del administrador inicial del Portal Veterinario');
 
-        // Solicitar los datos del administrador
+        //Solicitar los datos del administrador
         $nombre = $this->ask('Nombre');
-
         $apellidos = $this->ask('Apellidos');
-
         $email = Str::lower(
             trim((string) $this->ask('Correo electrónico'))
         );
 
-        // Solicitar la contraseña sin mostrarla en la terminal
+        //Solicitar la contraseña sin mostrarla en la terminal
         $password = $this->secret('Contraseña', false);
-
         $confirmacion = $this->secret('Confirmar contraseña', false);
 
-        // Validar los datos introducidos
+        //Validar los datos introducidos
         $validador = Validator::make([
             'nombre' => $nombre,
             'apellidos' => $apellidos,
@@ -85,21 +78,16 @@ class CrearAdministrador extends Command
             'password.confirmed' => 'Las contraseñas no coinciden.',
         ]);
 
-        // Mostrar los errores de validación
+        //Mostrar los errores de validación
         if ($validador->fails()) {
-
             foreach ($validador->errors()->all() as $error) {
-
                 $this->error($error);
-
             }
-
             return self::FAILURE;
         }
 
-        // Crear el administrador de forma controlada
+        //Crear el administrador de forma controlada
         try {
-
             $creado = DB::transaction(function () use (
                 $rol,
                 $nombre,
@@ -107,19 +95,17 @@ class CrearAdministrador extends Command
                 $email,
                 $password
             ) {
-
-                // Bloquear el rol durante la creación
+                //Bloquear el rol durante la creación
                 $rolAdministrador = Rol::whereKey($rol->id_rol)
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                // Evitar la creación simultánea de administradores iniciales
+                //Evitar la creación simultánea de administradores iniciales
                 if (Usuario::where('id_rol', $rolAdministrador->id_rol)->exists()) {
-
                     return false;
                 }
 
-                // Crear el usuario
+                //Crear el usuario
                 $usuario = new Usuario([
                     'nombre' => $nombre,
                     'apellidos' => $apellidos,
@@ -127,37 +113,28 @@ class CrearAdministrador extends Command
                     'contrasena' => $password,
                 ]);
 
-                // Asignar el rol de administrador y activar su cuenta
+                //Asignar el rol de administrador y activar su cuenta
                 $usuario->rol()->associate($rolAdministrador);
                 $usuario->activo = true;
 
-                // Guardar el usuario aplicando el hash definido en el modelo
+                //Guardar el usuario aplicando el hash definido en el modelo
                 $usuario->save();
-
                 return true;
-
             });
-
         } catch (UniqueConstraintViolationException $exception) {
-
             $this->error('El correo electrónico ya está registrado.');
-
             return self::FAILURE;
         }
 
-        // Comprobar si se ha realizado la creación
+        //Comprobar si se ha realizado la creación
         if (!$creado) {
-
             $this->warn('Ya existe un administrador en el portal.');
-
             return self::FAILURE;
         }
 
-        // Mostrar el resultado de la operación
+        //Mostrar el resultado de la operación
         $this->info('Administrador creado correctamente.');
-
         $this->line('Ya puedes iniciar sesión con la cuenta administrativa.');
-
         return self::SUCCESS;
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Añadir la fotografía opcional al perfil del usuario.
+    //Añadir la fotografía opcional al perfil del usuario.
     public function up(): void
     {
         Schema::table('usuarios', function (Blueprint $table) {
@@ -18,7 +18,7 @@ return new class extends Migration
         });
     }
 
-    // Eliminar el campo de fotografía.
+    //Eliminar el campo de fotografía.
     public function down(): void
     {
         Schema::table('usuarios', function (Blueprint $table) {

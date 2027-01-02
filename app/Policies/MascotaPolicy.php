@@ -13,7 +13,7 @@ class MascotaPolicy
     ) {
     }
 
-    // Comprobar si el usuario puede acceder a un listado de mascotas.
+    //Comprobar si el usuario puede acceder a un listado de mascotas.
     public function viewAny(Usuario $usuario): bool
     {
         return $usuario->can('gestionar-mascotas')
@@ -23,19 +23,19 @@ class MascotaPolicy
             );
     }
 
-    // Comprobar si el usuario puede consultar una mascota concreta.
+    //Comprobar si el usuario puede consultar una mascota concreta.
     public function view(
         Usuario $usuario,
         Mascota $mascota
     ): bool {
-        // El propietario puede consultar sus propias mascotas.
+        //El propietario puede consultar sus propias mascotas.
         if ($usuario->can('gestionar-mascotas')) {
 
             return (int) $usuario->id_usuario === (int) $mascota->id_usuario;
 
         }
 
-        // El veterinario necesita una autorización vigente.
+        //El veterinario necesita una autorización vigente.
         return $usuario->can('consultar-historial-clinico')
             && $this->accesoClinica->veterinarioPuedeAcceder(
                 $usuario,
@@ -43,13 +43,13 @@ class MascotaPolicy
             );
     }
 
-    // Solo los propietarios pueden registrar sus mascotas.
+    //Solo los propietarios pueden registrar sus mascotas.
     public function create(Usuario $usuario): bool
     {
         return $usuario->can('gestionar-mascotas');
     }
 
-    // El propietario solo puede modificar sus propias mascotas.
+    //El propietario solo puede modificar sus propias mascotas.
     public function update(
         Usuario $usuario,
         Mascota $mascota
@@ -58,7 +58,7 @@ class MascotaPolicy
             && (int) $usuario->id_usuario === (int) $mascota->id_usuario;
     }
 
-    // El propietario solo puede dar de baja sus propias mascotas.
+    //El propietario solo puede dar de baja sus propias mascotas.
     public function delete(
         Usuario $usuario,
         Mascota $mascota

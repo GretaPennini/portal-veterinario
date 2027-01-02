@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Añadir el campo para recordar la sesión del usuario
+    //Añadir el campo para recordar la sesión del usuario
     public function up(): void
     {
         Schema::table('usuarios', function (Blueprint $table) {
@@ -14,7 +14,7 @@ return new class extends Migration
         });
     }
 
-    // Eliminar el campo en caso de revertir la migración
+    //Eliminar el campo en caso de revertir la migración
     public function down(): void
     {
         Schema::table('usuarios', function (Blueprint $table) {

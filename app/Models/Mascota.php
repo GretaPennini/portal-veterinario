@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Mascota extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'mascotas';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_mascota';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_raza',
         'nombre',
@@ -30,7 +30,7 @@ class Mascota extends Model
         'observaciones',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -41,7 +41,7 @@ class Mascota extends Model
         ];
     }
 
-    // Cada mascota pertenece a un propietario
+    //Cada mascota pertenece a un propietario
     public function propietario(): BelongsTo
     {
         return $this->belongsTo(
@@ -51,7 +51,7 @@ class Mascota extends Model
         );
     }
 
-    // Cada mascota pertenece a una raza
+    //Cada mascota pertenece a una raza
     public function raza(): BelongsTo
     {
         return $this->belongsTo(
@@ -61,7 +61,7 @@ class Mascota extends Model
         );
     }
 
-    // Una mascota puede tener varios permisos de acceso
+    //Una mascota puede tener varios permisos de acceso
     public function permisos(): HasMany
     {
         return $this->hasMany(
@@ -71,7 +71,7 @@ class Mascota extends Model
         );
     }
 
-    // Una mascota puede tener varias citas veterinarias
+    //Una mascota puede tener varias citas veterinarias
     public function citas(): HasMany
     {
         return $this->hasMany(
@@ -81,7 +81,7 @@ class Mascota extends Model
         );
     }
 
-    // Una mascota puede tener varios registros clínicos
+    //Una mascota puede tener varios registros clínicos
     public function historialesClinicos(): HasMany
     {
         return $this->hasMany(
@@ -91,7 +91,7 @@ class Mascota extends Model
         );
     }
 
-    // Una mascota puede estar asociada a varias notificaciones
+    //Una mascota puede estar asociada a varias notificaciones
     public function notificaciones(): HasMany
     {
         return $this->hasMany(
@@ -101,7 +101,7 @@ class Mascota extends Model
         );
     }
 
-    // Una mascota puede estar asociada a varios registros de acceso
+    //Una mascota puede estar asociada a varios registros de acceso
     public function logAccesos(): HasMany
     {
         return $this->hasMany(

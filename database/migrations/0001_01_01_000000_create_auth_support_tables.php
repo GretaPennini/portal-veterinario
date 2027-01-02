@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Crear las tablas auxiliares de autenticación de Laravel.
+    //Crear las tablas auxiliares de autenticación de Laravel.
     public function up(): void
     {
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -25,7 +25,7 @@ return new class extends Migration
         });
     }
 
-    // Eliminar las tablas si se revierte la migración.
+    //Eliminar las tablas si se revierte la migración.
     public function down(): void
     {
         Schema::dropIfExists('sessions');

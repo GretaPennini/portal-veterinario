@@ -7,23 +7,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DetallePedido extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'detalles_pedido';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_detalle';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_pedido',
         'id_producto',
         'cantidad',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -32,7 +32,7 @@ class DetallePedido extends Model
         ];
     }
 
-    // Cada detalle pertenece a un pedido
+    //Cada detalle pertenece a un pedido
     public function pedido(): BelongsTo
     {
         return $this->belongsTo(
@@ -42,7 +42,7 @@ class DetallePedido extends Model
         );
     }
 
-    // Cada detalle está asociado a un producto
+    //Cada detalle está asociado a un producto
     public function producto(): BelongsTo
     {
         return $this->belongsTo(

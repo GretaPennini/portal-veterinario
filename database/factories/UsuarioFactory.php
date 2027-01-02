@@ -12,13 +12,13 @@ use Illuminate\Support\Facades\Hash;
  */
 class UsuarioFactory extends Factory
 {
-    // Modelo asociado a la factory
+    //Modelo asociado a la factory
     protected $model = Usuario::class;
 
-    // Contraseña reutilizada para los usuarios de prueba
+    //Contraseña reutilizada para los usuarios de prueba
     protected static ?string $password;
 
-    // Generación de datos ficticios de usuario
+    //Generación de datos ficticios de usuario
     public function definition(): array
     {
         return [
@@ -27,19 +27,12 @@ class UsuarioFactory extends Factory
                 ->id_rol,
 
             'nombre' => fake()->firstName(),
-
             'apellidos' => fake()->lastName() . ' ' . fake()->lastName(),
-
             'email' => fake()->unique()->safeEmail(),
-
             'contrasena' => static::$password ??= Hash::make('password'),
-
             'telefono' => null,
-
             'direccion' => null,
-
             'fecha_registro' => now(),
-
             'activo' => true,
         ];
     }

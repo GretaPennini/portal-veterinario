@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Cita extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'citas';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_cita';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_mascota',
         'id_clinica',
@@ -27,7 +27,7 @@ class Cita extends Model
         'observaciones',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -35,7 +35,7 @@ class Cita extends Model
         ];
     }
 
-    // Cada cita corresponde a una mascota
+    //Cada cita corresponde a una mascota
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(
@@ -45,7 +45,7 @@ class Cita extends Model
         );
     }
 
-    // Cada cita se realiza en una clínica
+    //Cada cita se realiza en una clínica
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -55,7 +55,7 @@ class Cita extends Model
         );
     }
 
-    // Cada cita tiene asignado un veterinario
+    //Cada cita tiene asignado un veterinario
     public function veterinario(): BelongsTo
     {
         return $this->belongsTo(
@@ -65,7 +65,7 @@ class Cita extends Model
         );
     }
 
-    // Una cita puede generar un registro de historial clínico
+    //Una cita puede generar un registro de historial clínico
     public function historialClinico(): HasOne
     {
         return $this->hasOne(

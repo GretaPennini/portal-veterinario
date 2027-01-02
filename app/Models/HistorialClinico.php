@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class HistorialClinico extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'historial_clinico';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_historial';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_mascota',
         'id_veterinario',
@@ -30,7 +30,7 @@ class HistorialClinico extends Model
         'peso',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -39,7 +39,7 @@ class HistorialClinico extends Model
         ];
     }
 
-    // Cada registro pertenece al historial de una mascota
+    //Cada registro pertenece al historial de una mascota
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(
@@ -49,7 +49,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Veterinario responsable de la consulta
+    //Veterinario responsable de la consulta
     public function veterinario(): BelongsTo
     {
         return $this->belongsTo(
@@ -59,7 +59,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Clínica en la que se realiza la consulta
+    //Clínica en la que se realiza la consulta
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -69,7 +69,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Cita asociada al registro clínico, si existe
+    //Cita asociada al registro clínico, si existe
     public function cita(): BelongsTo
     {
         return $this->belongsTo(
@@ -79,7 +79,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Un registro clínico puede incluir varias vacunas
+    //Un registro clínico puede incluir varias vacunas
     public function vacunas(): HasMany
     {
         return $this->hasMany(
@@ -89,7 +89,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Un registro clínico puede incluir varias desparasitaciones
+    //Un registro clínico puede incluir varias desparasitaciones
     public function desparasitaciones(): HasMany
     {
         return $this->hasMany(
@@ -99,7 +99,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Un registro clínico puede incluir varios tratamientos
+    //Un registro clínico puede incluir varios tratamientos
     public function tratamientos(): HasMany
     {
         return $this->hasMany(
@@ -109,7 +109,7 @@ class HistorialClinico extends Model
         );
     }
 
-    // Un registro clínico puede estar asociado a varios registros de acceso
+    //Un registro clínico puede estar asociado a varios registros de acceso
     public function logAccesos(): HasMany
     {
         return $this->hasMany(

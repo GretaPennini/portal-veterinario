@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Producto extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'productos';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_producto';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_categoria',
         'nombre',
@@ -27,7 +27,7 @@ class Producto extends Model
         'imagen',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -37,7 +37,7 @@ class Producto extends Model
         ];
     }
 
-    // Cada producto pertenece a una categoría
+    //Cada producto pertenece a una categoría
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(
@@ -47,7 +47,7 @@ class Producto extends Model
         );
     }
 
-    // Cada producto pertenece a una clínica
+    //Cada producto pertenece a una clínica
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -57,7 +57,7 @@ class Producto extends Model
         );
     }
 
-    // Un producto puede aparecer en varios detalles de pedido
+    //Un producto puede aparecer en varios detalles de pedido
     public function detallesPedido(): HasMany
     {
         return $this->hasMany(

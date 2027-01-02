@@ -7,16 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Notificacion extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'notificaciones';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_notificacion';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_usuario',
         'id_mascota',
@@ -26,7 +26,7 @@ class Notificacion extends Model
         'fecha_programada',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -38,7 +38,7 @@ class Notificacion extends Model
         ];
     }
 
-    // Usuario destinatario de la notificación
+    //Usuario destinatario de la notificación
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(
@@ -48,7 +48,7 @@ class Notificacion extends Model
         );
     }
 
-    // Mascota asociada a la notificación, si existe
+    //Mascota asociada a la notificación, si existe
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(

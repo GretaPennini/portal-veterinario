@@ -7,16 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Tratamiento extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'tratamientos';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_tratamiento';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_historial',
         'medicamento',
@@ -27,7 +27,7 @@ class Tratamiento extends Model
         'instrucciones',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -36,7 +36,7 @@ class Tratamiento extends Model
         ];
     }
 
-    // Cada tratamiento pertenece a un registro clínico
+    //Cada tratamiento pertenece a un registro clínico
     public function historialClinico(): BelongsTo
     {
         return $this->belongsTo(

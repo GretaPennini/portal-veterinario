@@ -24,7 +24,7 @@ use Tests\TestCase;
 
 class RolesPermisosTest extends TestCase
 {
-    // Preparar una base de datos independiente para las pruebas
+    //Preparar una base de datos independiente para las pruebas
     protected function setUp(): void
     {
         parent::setUp();
@@ -37,7 +37,7 @@ class RolesPermisosTest extends TestCase
         $this->seed(RolSeeder::class);
     }
 
-    // Crear un usuario de pruebas con un rol determinado
+    //Crear un usuario de pruebas con un rol determinado
     private function crearUsuario(string $nombreRol): Usuario
     {
         $rol = Rol::where('nombre', $nombreRol)->firstOrFail();
@@ -48,7 +48,7 @@ class RolesPermisosTest extends TestCase
         ]);
     }
 
-    // Crear una clínica de pruebas
+    //Crear una clínica de pruebas
     private function crearClinica(string $nombre): Clinica
     {
         return Clinica::forceCreate([
@@ -58,7 +58,7 @@ class RolesPermisosTest extends TestCase
         ]);
     }
 
-    // Crear una mascota asociada a su propietario
+    //Crear una mascota asociada a su propietario
     private function crearMascota(Usuario $propietario): Mascota
     {
         $especie = Especie::firstOrCreate([
@@ -78,7 +78,7 @@ class RolesPermisosTest extends TestCase
         ]);
     }
 
-    // Asociar un veterinario a una clínica
+    //Asociar un veterinario a una clínica
     private function crearVeterinario(
         Usuario $usuario,
         Clinica $clinica
@@ -91,7 +91,7 @@ class RolesPermisosTest extends TestCase
         ]);
     }
 
-    // Comprobar la redirección y el acceso a los paneles de cada rol
+    //Comprobar la redirección y el acceso a los paneles de cada rol
     public function test_acceso_a_paneles_segun_rol(): void
     {
         $paneles = [
@@ -122,7 +122,7 @@ class RolesPermisosTest extends TestCase
         }
     }
 
-    // Los visitantes no pueden acceder a los paneles privados
+    //Los visitantes no pueden acceder a los paneles privados
     public function test_visitante_no_puede_acceder_a_paneles(): void
     {
         $paneles = [
@@ -139,7 +139,7 @@ class RolesPermisosTest extends TestCase
         }
     }
 
-    // Comprobar los permisos generales asignados a cada rol
+    //Comprobar los permisos generales asignados a cada rol
     public function test_permisos_generales_de_los_cuatro_roles(): void
     {
         $permisosEsperados = [
@@ -172,7 +172,7 @@ class RolesPermisosTest extends TestCase
         }
     }
 
-    // Los usuarios desactivados no disponen de permisos
+    //Los usuarios desactivados no disponen de permisos
     public function test_usuario_desactivado_no_tiene_permisos(): void
     {
         $usuario = $this->crearUsuario('Administrador');
@@ -187,7 +187,7 @@ class RolesPermisosTest extends TestCase
         }
     }
 
-    // Un propietario solo puede acceder a sus propias mascotas
+    //Un propietario solo puede acceder a sus propias mascotas
     public function test_propietario_no_puede_acceder_a_mascotas_ajenas(): void
     {
         $propietario = $this->crearUsuario('Dueño');
@@ -206,7 +206,7 @@ class RolesPermisosTest extends TestCase
         $this->assertFalse($gate->allows('delete', $mascotaAjena));
     }
 
-    // El acceso sanitario depende de una autorización vigente
+    //El acceso sanitario depende de una autorización vigente
     public function test_acceso_clinico_requiere_autorizacion_vigente(): void
     {
         $propietario = $this->crearUsuario('Dueño');
@@ -227,7 +227,7 @@ class RolesPermisosTest extends TestCase
 
         $gate = Gate::forUser($usuarioVet);
 
-        // Sin autorización
+        //Sin autorización
         $this->assertFalse($gate->allows('view', $mascota));
         $this->assertFalse($gate->allows('view', $historial));
 
@@ -237,13 +237,13 @@ class RolesPermisosTest extends TestCase
             'estado' => 'Pendiente',
         ]);
 
-        // Solicitud pendiente
+        //Solicitud pendiente
         $this->assertFalse($gate->allows('view', $historial));
 
-        // El veterinario no puede autorizarse a sí mismo
+        //El veterinario no puede autorizarse a sí mismo
         $this->assertFalse($gate->allows('autorizar', $permiso));
 
-        // El propietario sí puede autorizar la solicitud
+        //El propietario sí puede autorizar la solicitud
         $this->assertTrue(
             Gate::forUser($propietario)->allows('autorizar', $permiso)
         );
@@ -255,12 +255,12 @@ class RolesPermisosTest extends TestCase
             'fecha_caducidad' => now()->addDay(),
         ])->save();
 
-        // Autorización vigente
+        //Autorización vigente
         $this->assertTrue($gate->allows('view', $mascota));
         $this->assertTrue($gate->allows('view', $historial));
         $this->assertTrue($gate->allows('update', $historial));
 
-        // El propietario puede consultar, pero no modificar el historial
+        //El propietario puede consultar, pero no modificar el historial
         $this->assertTrue(
             Gate::forUser($propietario)->allows('view', $historial)
         );
@@ -269,19 +269,19 @@ class RolesPermisosTest extends TestCase
             Gate::forUser($propietario)->allows('update', $historial)
         );
 
-        // El administrador tampoco puede consultar datos sanitarios
+        //El administrador tampoco puede consultar datos sanitarios
         $this->assertFalse(
             Gate::forUser($administrador)->allows('view', $historial)
         );
 
-        // Autorización caducada
+        //Autorización caducada
         $permiso->forceFill([
             'fecha_caducidad' => now()->subMinute(),
         ])->save();
 
         $this->assertFalse($gate->allows('view', $historial));
 
-        // Autorización revocada
+        //Autorización revocada
         $permiso->forceFill([
             'estado' => 'Revocado',
             'fecha_revocacion' => now(),
@@ -290,7 +290,7 @@ class RolesPermisosTest extends TestCase
         $this->assertFalse($gate->allows('view', $historial));
     }
 
-    // Las clínicas solo pueden gestionar sus productos y pedidos
+    //Las clínicas solo pueden gestionar sus productos y pedidos
     public function test_aislamiento_de_tiendas_entre_clinicas(): void
     {
         $personal = $this->crearUsuario('Personal de clínica');
@@ -340,16 +340,16 @@ class RolesPermisosTest extends TestCase
         $gatePropietario = Gate::forUser($propietario);
         $gateAdministrador = Gate::forUser($administrador);
 
-        // El personal solo gestiona su propia tienda
+        //El personal solo gestiona su propia tienda
         $this->assertTrue($gatePersonal->allows('update', $productoA));
         $this->assertFalse($gatePersonal->allows('update', $productoB));
         $this->assertFalse($gatePersonal->allows('view', $pedidoB));
 
-        // El administrador puede gestionar ambas tiendas
+        //El administrador puede gestionar ambas tiendas
         $this->assertTrue($gateAdministrador->allows('update', $productoA));
         $this->assertTrue($gateAdministrador->allows('update', $productoB));
 
-        // El propietario puede comprar en cualquier clínica activa
+        //El propietario puede comprar en cualquier clínica activa
         $this->assertTrue(
             $gatePropietario->allows('create', [Pedido::class, $clinicaA])
         );
@@ -361,11 +361,11 @@ class RolesPermisosTest extends TestCase
         $this->assertTrue($gatePropietario->allows('view', $pedidoB));
         $this->assertFalse($gatePropietario->allows('update', $productoA));
 
-        // Comprar no genera autorizaciones sanitarias
+        //Comprar no genera autorizaciones sanitarias
         $this->assertSame(0, PermisoClinica::count());
     }
 
-    // Un propietario puede solicitar cita sin compartir su historial
+    //Un propietario puede solicitar cita sin compartir su historial
     public function test_solicitar_cita_no_requiere_autorizacion_clinica(): void
     {
         $propietario = $this->crearUsuario('Dueño');
@@ -391,7 +391,7 @@ class RolesPermisosTest extends TestCase
         $this->assertSame(0, PermisoClinica::count());
     }
 
-    // Cada usuario puede modificar únicamente su propio perfil
+    //Cada usuario puede modificar únicamente su propio perfil
     public function test_proteccion_del_perfil_personal(): void
     {
         $usuario = $this->crearUsuario('Dueño');
@@ -417,7 +417,7 @@ class RolesPermisosTest extends TestCase
         );
     }
 
-    // Las notificaciones son privadas
+    //Las notificaciones son privadas
     public function test_notificaciones_privadas_de_cada_usuario(): void
     {
         $usuario = $this->crearUsuario('Dueño');

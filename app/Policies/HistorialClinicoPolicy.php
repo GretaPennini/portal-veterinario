@@ -14,7 +14,7 @@ class HistorialClinicoPolicy
     ) {
     }
 
-    // Comprobar si el usuario puede acceder al módulo de historial clínico.
+    //Comprobar si el usuario puede acceder al módulo de historial clínico.
     public function viewAny(Usuario $usuario): bool
     {
         if (!$usuario->can('consultar-historial-clinico')) {
@@ -25,7 +25,7 @@ class HistorialClinicoPolicy
             || $this->accesoClinica->clinicaVeterinario($usuario) !== null;
     }
 
-    // Comprobar si el usuario puede consultar un registro clínico.
+    //Comprobar si el usuario puede consultar un registro clínico.
     public function view(
         Usuario $usuario,
         HistorialClinico $historial
@@ -35,8 +35,7 @@ class HistorialClinicoPolicy
             && $usuario->can('view', $historial->mascota);
     }
 
-    // Comprobar si el veterinario puede crear un registro clínico
-    // para una mascota determinada.
+    //Comprobar si el veterinario puede crear un registro clínico para una mascota determinada.
     public function create(
         Usuario $usuario,
         ?Mascota $mascota = null
@@ -49,7 +48,7 @@ class HistorialClinicoPolicy
             );
     }
 
-    // Comprobar si el veterinario puede modificar un registro propio.
+    //Comprobar si el veterinario puede modificar un registro propio.
     public function update(
         Usuario $usuario,
         HistorialClinico $historial
@@ -76,7 +75,7 @@ class HistorialClinicoPolicy
             );
     }
 
-    // Comprobar si el veterinario puede registrar información sanitaria.
+    //Comprobar si el veterinario puede registrar información sanitaria.
     public function registrarActuaciones(
         Usuario $usuario,
         HistorialClinico $historial
@@ -85,7 +84,7 @@ class HistorialClinicoPolicy
             && $this->update($usuario, $historial);
     }
 
-    // Impedir la eliminación directa de registros clínicos.
+    //Impedir la eliminación directa de registros clínicos.
     public function delete(
         Usuario $usuario,
         HistorialClinico $historial

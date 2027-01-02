@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Veterinario extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'veterinarios';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_veterinario';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_usuario',
         'id_clinica',
@@ -25,7 +25,7 @@ class Veterinario extends Model
         'especialidad',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -34,7 +34,7 @@ class Veterinario extends Model
         ];
     }
 
-    // Cada veterinario corresponde a un usuario
+    //Cada veterinario corresponde a un usuario
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(
@@ -44,7 +44,7 @@ class Veterinario extends Model
         );
     }
 
-    // Cada veterinario pertenece a una clínica
+    //Cada veterinario pertenece a una clínica
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -54,7 +54,7 @@ class Veterinario extends Model
         );
     }
 
-    // Un veterinario puede atender varias citas
+    //Un veterinario puede atender varias citas
     public function citas(): HasMany
     {
         return $this->hasMany(
@@ -64,7 +64,7 @@ class Veterinario extends Model
         );
     }
 
-    // Un veterinario puede generar varios registros clínicos
+    //Un veterinario puede generar varios registros clínicos
     public function historialesClinicos(): HasMany
     {
         return $this->hasMany(

@@ -14,14 +14,14 @@ class PermisoClinicaPolicy
         private AccesoClinica $accesoClinica
     ) {}
 
-    // Comprobar si el usuario puede decidir sobre los permisos de la mascota
+    //Comprobar si el usuario puede decidir sobre los permisos de la mascota
     private function esPropietario(Usuario $usuario, Mascota $mascota): bool
     {
         return $usuario->can('gestionar-permisos-clinicas')
             && $usuario->id_usuario === $mascota->id_usuario;
     }
 
-    // Consultar el listado de permisos
+    //Consultar el listado de permisos
     public function viewAny(Usuario $usuario): bool
     {
         return $usuario->can('gestionar-permisos-clinicas')
@@ -31,7 +31,7 @@ class PermisoClinicaPolicy
             );
     }
 
-    // Consultar un permiso concreto
+    //Consultar un permiso concreto
     public function view(Usuario $usuario, PermisoClinica $permiso): bool
     {
         if ($permiso->mascota
@@ -46,7 +46,7 @@ class PermisoClinicaPolicy
             );
     }
 
-    // Crear una autorización o solicitar acceso
+    //Crear una autorización o solicitar acceso
     public function create(
         Usuario $usuario,
         ?Mascota $mascota = null,
@@ -59,12 +59,12 @@ class PermisoClinicaPolicy
             return false;
         }
 
-        // El propietario puede conceder permisos sobre sus mascotas
+        //El propietario puede conceder permisos sobre sus mascotas
         if ($this->esPropietario($usuario, $mascota)) {
             return true;
         }
 
-        // El veterinario puede solicitar acceso para su propia clínica
+        //El veterinario puede solicitar acceso para su propia clínica
         return $usuario->can('solicitar-acceso-clinico')
             && $this->accesoClinica->esVeterinarioDe(
                 $usuario,
@@ -72,7 +72,7 @@ class PermisoClinicaPolicy
             );
     }
 
-    // Autorizar el acceso al historial clínico
+    //Autorizar el acceso al historial clínico
     public function autorizar(Usuario $usuario, PermisoClinica $permiso): bool
     {
         return $permiso->mascota
@@ -83,7 +83,7 @@ class PermisoClinicaPolicy
             && $permiso->estado === 'Pendiente';
     }
 
-    // Revocar una autorización
+    //Revocar una autorización
     public function revocar(Usuario $usuario, PermisoClinica $permiso): bool
     {
         return $permiso->mascota
@@ -91,7 +91,7 @@ class PermisoClinicaPolicy
             && $permiso->estado === 'Autorizado';
     }
 
-    // Rechazar una solicitud de acceso
+    //Rechazar una solicitud de acceso
     public function rechazar(Usuario $usuario, PermisoClinica $permiso): bool
     {
         return $permiso->mascota
@@ -99,13 +99,13 @@ class PermisoClinicaPolicy
             && $permiso->estado === 'Pendiente';
     }
 
-    // Impedir modificaciones genéricas de los permisos
+    //Impedir modificaciones genéricas de los permisos
     public function update(Usuario $usuario, PermisoClinica $permiso): bool
     {
         return false;
     }
 
-    // Conservar los permisos para mantener su trazabilidad
+    //Conservar los permisos para mantener su trazabilidad
     public function delete(Usuario $usuario, PermisoClinica $permiso): bool
     {
         return false;

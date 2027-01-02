@@ -14,7 +14,7 @@ class PedidoPolicy
     ) {
     }
 
-    // Comprobar si el usuario puede gestionar los pedidos de una clínica.
+    //Comprobar si el usuario puede gestionar los pedidos de una clínica.
     private function puedeGestionarClinica(
         Usuario $usuario,
         int $idClinica
@@ -29,33 +29,32 @@ class PedidoPolicy
             );
     }
 
-    // Comprobar si el usuario puede acceder al módulo de pedidos.
+    //Comprobar si el usuario puede acceder al módulo de pedidos.
     public function viewAny(Usuario $usuario): bool
     {
         return $usuario->can('consultar-pedidos-propios')
             || $usuario->can('gestionar-tienda');
     }
 
-    // Comprobar si el usuario puede consultar un pedido concreto.
+    //Comprobar si el usuario puede consultar un pedido concreto.
     public function view(
         Usuario $usuario,
         Pedido $pedido
     ): bool {
-        // El propietario puede consultar sus propios pedidos.
+        //El propietario puede consultar sus propios pedidos.
         if ($usuario->can('consultar-pedidos-propios')) {
 
             return (int) $usuario->id_usuario === (int) $pedido->id_usuario;
-
         }
 
-        // El personal solo puede consultar pedidos de sus clínicas.
+        //El personal solo puede consultar pedidos de sus clínicas.
         return $this->puedeGestionarClinica(
             $usuario,
             (int) $pedido->id_clinica
         );
     }
 
-    // Comprobar si un propietario puede realizar un pedido.
+    //Comprobar si un propietario puede realizar un pedido.
     public function create(
         Usuario $usuario,
         ?Clinica $clinica = null
@@ -65,7 +64,7 @@ class PedidoPolicy
             && $clinica->activo;
     }
 
-    // Comprobar si el personal puede gestionar un pedido recibido.
+    //Comprobar si el personal puede gestionar un pedido recibido.
     public function update(
         Usuario $usuario,
         Pedido $pedido
@@ -76,7 +75,7 @@ class PedidoPolicy
         );
     }
 
-    // Impedir la eliminación directa de pedidos.
+    //Impedir la eliminación directa de pedidos.
     public function delete(
         Usuario $usuario,
         Pedido $pedido

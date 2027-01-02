@@ -7,7 +7,7 @@ use App\Models\Usuario;
 
 class AccesoClinica
 {
-    // Obtener la clínica activa a la que pertenece un veterinario.
+    //Obtener la clínica activa a la que pertenece un veterinario.
     public function clinicaVeterinario(Usuario $usuario): ?int
     {
         if (!$usuario->activo || $usuario->rol?->nombre !== 'Veterinario') {
@@ -24,7 +24,7 @@ class AccesoClinica
         return $idClinica !== null ? (int) $idClinica : null;
     }
 
-    // Comprobar si un veterinario pertenece a una clínica concreta.
+    //Comprobar si un veterinario pertenece a una clínica concreta.
     public function esVeterinarioDe(
         Usuario $usuario,
         int $idClinica
@@ -32,7 +32,7 @@ class AccesoClinica
         return $this->clinicaVeterinario($usuario) === $idClinica;
     }
 
-    // Comprobar si un usuario forma parte del personal activo de una clínica.
+    //Comprobar si un usuario forma parte del personal activo de una clínica.
     public function esPersonalDe(
         Usuario $usuario,
         int $idClinica
@@ -50,8 +50,7 @@ class AccesoClinica
                        ->exists();
     }
 
-    // Comprobar si una clínica dispone de autorización vigente
-    // para acceder a la información clínica de una mascota.
+    //Comprobar si una clínica dispone de autorización vigente para acceder a la información clínica de una mascota.
     public function tienePermisoVigente(
         Mascota $mascota,
         int $idClinica
@@ -76,7 +75,7 @@ class AccesoClinica
                        ->exists();
     }
 
-    // Comprobar si un veterinario puede acceder a una mascota.
+    //Comprobar si un veterinario puede acceder a una mascota.
     public function veterinarioPuedeAcceder(
         Usuario $usuario,
         Mascota $mascota

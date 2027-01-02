@@ -11,12 +11,12 @@ use Tests\TestCase;
 
 class AutenticacionTest extends TestCase
 {
-    // Preparar una base de datos independiente para cada prueba
+    //Preparar una base de datos independiente para cada prueba
     protected function setUp(): void
     {
         parent::setUp();
 
-        // Comprobar que se utiliza exclusivamente SQLite en memoria
+        //Comprobar que se utiliza exclusivamente SQLite en memoria
         $this->assertSame('sqlite', config('database.default'));
 
         $this->assertSame(
@@ -24,13 +24,13 @@ class AutenticacionTest extends TestCase
             DB::connection()->getDatabaseName()
         );
 
-        // Crear las tablas temporales y los roles iniciales
+        //Crear las tablas temporales y los roles iniciales
         $this->artisan('migrate')->assertExitCode(0);
 
         $this->seed(RolSeeder::class);
     }
 
-    // Comprobar que un visitante puede acceder a los formularios
+    //Comprobar que un visitante puede acceder a los formularios
     public function test_visitante_puede_acceder_a_los_formularios(): void
     {
         $this->get(route('login'))->assertOk();
@@ -38,7 +38,7 @@ class AutenticacionTest extends TestCase
         $this->get(route('registro'))->assertOk();
     }
 
-    // Comprobar el registro de un nuevo propietario
+    //Comprobar el registro de un nuevo propietario
     public function test_registro_de_propietario(): void
     {
         $respuesta = $this->post(route('registro.procesar'), [
@@ -77,7 +77,7 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar que el usuario no puede asignarse un rol administrativo
+    //Comprobar que el usuario no puede asignarse un rol administrativo
     public function test_registro_no_permite_elegir_el_rol(): void
     {
         $administrador = Rol::where(
@@ -102,7 +102,7 @@ class AutenticacionTest extends TestCase
         $this->assertSame('Dueño', $usuario->rol->nombre);
     }
 
-    // Comprobar la validación del formulario de registro
+    //Comprobar la validación del formulario de registro
     public function test_registro_con_datos_incorrectos(): void
     {
         $this->from(route('registro'))
@@ -124,7 +124,7 @@ class AutenticacionTest extends TestCase
         $this->assertDatabaseCount('usuarios', 0);
     }
 
-    // Comprobar que no se permiten correos duplicados
+    //Comprobar que no se permiten correos duplicados
     public function test_registro_con_correo_duplicado(): void
     {
         $usuario = Usuario::factory()->create();
@@ -143,7 +143,7 @@ class AutenticacionTest extends TestCase
         $this->assertDatabaseCount('usuarios', 1);
     }
 
-    // Comprobar el inicio de sesión con credenciales correctas
+    //Comprobar el inicio de sesión con credenciales correctas
     public function test_inicio_de_sesion_correcto(): void
     {
         $usuario = Usuario::factory()->create();
@@ -160,7 +160,7 @@ class AutenticacionTest extends TestCase
         $this->assertAuthenticatedAs($usuario);
     }
 
-    // Comprobar el rechazo de credenciales incorrectas
+    //Comprobar el rechazo de credenciales incorrectas
     public function test_inicio_de_sesion_incorrecto(): void
     {
         $usuario = Usuario::factory()->create();
@@ -176,7 +176,7 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar que las cuentas desactivadas no pueden iniciar sesión
+    //Comprobar que las cuentas desactivadas no pueden iniciar sesión
     public function test_cuenta_desactivada_no_puede_iniciar_sesion(): void
     {
         $usuario = Usuario::factory()->create([
@@ -194,15 +194,15 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar la expulsión de un usuario autenticado cuya cuenta se desactiva
+    //Comprobar la expulsión de un usuario autenticado cuya cuenta se desactiva
     public function test_desactivar_una_cuenta_impide_continuar_la_sesion(): void
     {
         $usuario = Usuario::factory()->create();
 
-        // Autenticar al usuario
+        //Autenticar al usuario
         $this->actingAs($usuario);
 
-        // Desactivar su cuenta
+        //Desactivar su cuenta
         $usuario->activo = false;
         $usuario->save();
 
@@ -213,12 +213,12 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar la limitación de intentos fallidos
+    //Comprobar la limitación de intentos fallidos
     public function test_limite_de_intentos_de_inicio_de_sesion(): void
     {
         $usuario = Usuario::factory()->create();
 
-        // Realizar cinco intentos incorrectos
+        //Realizar cinco intentos incorrectos
         for ($intento = 0; $intento < 5; $intento++) {
 
             $this->from(route('login'))
@@ -230,7 +230,7 @@ class AutenticacionTest extends TestCase
 
         }
 
-        // Intentar acceder con la contraseña correcta durante el bloqueo
+        //Intentar acceder con la contraseña correcta durante el bloqueo
         $this->from(route('login'))
             ->post(route('login.procesar'), [
                 'email' => $usuario->email,
@@ -247,7 +247,7 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar la opción Recordarme
+    //Comprobar la opción Recordarme
     public function test_recordar_sesion(): void
     {
         $usuario = Usuario::factory()->create();
@@ -260,13 +260,13 @@ class AutenticacionTest extends TestCase
 
         $this->assertAuthenticatedAs($usuario);
 
-        // Comprobar que Laravel ha generado el token
+        //Comprobar que Laravel ha generado el token
         $this->assertNotEmpty(
             $usuario->fresh()->remember_token
         );
     }
 
-    // Comprobar el cierre de sesión
+    //Comprobar el cierre de sesión
     public function test_cierre_de_sesion(): void
     {
         $usuario = Usuario::factory()->create();
@@ -279,7 +279,7 @@ class AutenticacionTest extends TestCase
         $this->assertGuest();
     }
 
-    // Comprobar que un usuario autenticado no vuelve al login o registro
+    //Comprobar que un usuario autenticado no vuelve al login o registro
     public function test_usuario_autenticado_no_accede_a_formularios_de_acceso(): void
     {
         $usuario = Usuario::factory()->create();
@@ -292,7 +292,7 @@ class AutenticacionTest extends TestCase
             ->assertRedirect(route('inicio'));
     }
 
-    // Comprobar que un visitante no puede ejecutar el cierre de sesión
+    //Comprobar que un visitante no puede ejecutar el cierre de sesión
     public function test_visitante_no_puede_cerrar_sesion(): void
     {
         $this->post(route('logout'))

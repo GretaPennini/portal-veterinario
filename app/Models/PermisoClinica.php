@@ -7,22 +7,22 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PermisoClinica extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'permisos_clinicas';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_permiso';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_mascota',
         'id_clinica',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -33,7 +33,7 @@ class PermisoClinica extends Model
         ];
     }
 
-    // Cada permiso está asociado a una mascota
+    //Cada permiso está asociado a una mascota
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(
@@ -43,7 +43,7 @@ class PermisoClinica extends Model
         );
     }
 
-    // Cada permiso corresponde a una clínica
+    //Cada permiso corresponde a una clínica
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -53,7 +53,7 @@ class PermisoClinica extends Model
         );
     }
 
-    // Usuario que ha otorgado el permiso
+    //Usuario que ha otorgado el permiso
     public function otorgadoPor(): BelongsTo
     {
         return $this->belongsTo(

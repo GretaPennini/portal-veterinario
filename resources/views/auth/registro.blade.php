@@ -4,35 +4,25 @@
 
 @section('contenido')
 
-    <!-- Migas de pan -->
+    <!--Migas de pan-->
     <x-migas-pan :elementos="[
         ['texto' => 'Crear cuenta']
     ]" />
 
-    <!-- Formulario de registro -->
+    <!--Formulario de registro-->
     <section class="container pt-4 pb-5">
-
         <div class="row justify-content-center">
-
             <div class="col-12 col-sm-11 col-md-8 col-lg-6 col-xl-5">
-
                 <div class="card rounded-4 shadow-sm">
-
                     <div class="card-body p-4 p-md-5">
 
-                        <!-- Cabecera del formulario -->
+                        <!--Cabecera del formulario-->
                         <div class="text-center mb-4">
-
-                            <i class="bi bi-person-plus display-4 text-primary"
-                               aria-hidden="true"></i>
-
-                            <h1 class="h3 mt-3 fw-bold">
-                                Crear cuenta
-                            </h1>
-
+                            <i class="bi bi-person-plus display-4 text-primary" aria-hidden="true"></i>
+                            <h1 class="h3 mt-3 fw-bold">Crear cuenta</h1>
                         </div>
 
-                        <!-- Mensajes de error -->
+                        <!--Mensajes de error-->
                         @if (session('error'))
 
                             <x-mensaje tipo="danger">
@@ -43,12 +33,12 @@
 
                         @endif
 
-                        <!-- Formulario de registro de propietarios -->
+                        <!--Formulario de registro de propietarios-->
                         <form method="POST" action="{{ route('registro.procesar') }}">
 
                             @csrf
 
-                            <!-- Nombre -->
+                            <!--Nombre-->
                             <x-campo-formulario
                                 nombre="nombre"
                                 etiqueta="Nombre"
@@ -58,7 +48,7 @@
                                 required
                             />
 
-                            <!-- Apellidos -->
+                            <!--Apellidos-->
                             <x-campo-formulario
                                 nombre="apellidos"
                                 etiqueta="Apellidos"
@@ -68,7 +58,7 @@
                                 required
                             />
 
-                            <!-- Correo electrónico -->
+                            <!--Correo electrónico-->
                             <x-campo-formulario
                                 nombre="email"
                                 etiqueta="Correo electrónico"
@@ -79,7 +69,7 @@
                                 required
                             />
 
-                            <!-- Teléfono -->
+                            <!--Teléfono-->
                             <x-campo-formulario
                                 nombre="telefono"
                                 etiqueta="Teléfono (opcional)"
@@ -89,7 +79,7 @@
                                 maxlength="20"
                             />
 
-                            <!-- Contraseña -->
+                            <!--Contraseña-->
                             <x-campo-formulario
                                 nombre="password"
                                 etiqueta="Contraseña"
@@ -106,19 +96,14 @@
                                         aria-controls="password"
                                         aria-label="Mostrar contraseña">
 
-                                    <i class="bi bi-eye"
-                                       aria-hidden="true"></i>
-
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
                                 </button>
-
                             </x-campo-formulario>
 
-                            <!-- Requisitos de la contraseña -->
-                            <p class="form-text">
-                                La contraseña debe tener al menos 8 caracteres.
-                            </p>
+                            <!--Requisitos de la contraseña-->
+                            <p class="form-text">La contraseña debe tener al menos 8 caracteres.</p>
 
-                            <!-- Confirmación de contraseña -->
+                            <!--Confirmación de contraseña-->
                             <x-campo-formulario
                                 nombre="password_confirmation"
                                 etiqueta="Confirmar contraseña"
@@ -135,48 +120,30 @@
                                         aria-controls="password_confirmation"
                                         aria-label="Mostrar confirmación de contraseña">
 
-                                    <i class="bi bi-eye"
-                                       aria-hidden="true"></i>
-
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
                                 </button>
-
                             </x-campo-formulario>
 
-                            <!-- Botón de registro -->
-                            <x-boton
-                                tipo="submit"
-                                class="w-100 mt-3">
-
+                            <!--Botón de registro-->
+                            <x-boton tipo="submit" class="w-100 mt-3">
                                 Crear cuenta
-
                             </x-boton>
-
                         </form>
 
                         <hr>
 
-                        <!-- Acceso para usuarios registrados -->
+                        <!--Acceso para usuarios registrados-->
                         <div class="text-center">
-
                             <p>¿Ya tienes cuenta?</p>
-
-                            <a href="{{ route('login') }}"
-                               class="btn btn-outline-primary rounded-pill w-100">
-
+                            
+                            <a href="{{ route('login') }}" class="btn btn-outline-primary rounded-pill w-100">
                                 Iniciar sesión
-
                             </a>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
 
 @endsection

@@ -15,23 +15,23 @@ use Illuminate\View\View;
 
 class AutenticacionController extends Controller
 {
-    // Mostrar el formulario de inicio de sesión
+    //Mostrar el formulario de inicio de sesión
     public function mostrarLogin(): View
     {
         return view('auth.login');
     }
 
-    // Procesar el inicio de sesión
+    //Procesar el inicio de sesión
     public function login(Request $request): RedirectResponse
     {
-        // Normalizar el correo electrónico
+        //Normalizar el correo electrónico
         if (is_string($request->input('email'))) {
             $request->merge([
                 'email' => Str::lower(trim($request->input('email'))),
             ]);
         }
 
-        // Validar las credenciales
+        //Validar las credenciales
         $credenciales = $request->validate([
             'email' => ['required', 'email', 'max:150'],
             'password' => ['required', 'string'],
@@ -43,64 +43,61 @@ class AutenticacionController extends Controller
             'password.required' => 'Introduce tu contraseña.',
         ]);
 
-        // Identificar los intentos mediante correo electrónico y dirección IP
+        //Identificar los intentos mediante correo electrónico y dirección IP
         $clave = 'login:' . hash(
             'sha256',
             $credenciales['email'] . '|' . $request->ip()
         );
 
-        // Limitar los intentos fallidos de inicio de sesión
+        //Limitar los intentos fallidos de inicio de sesión
         if (RateLimiter::tooManyAttempts($clave, 5)) {
-
             $segundos = RateLimiter::availableIn($clave);
-
             throw ValidationException::withMessages([
                 'email' => "Demasiados intentos. Inténtalo de nuevo en {$segundos} segundos.",
             ]);
         }
 
-        // Comprobar las credenciales y el estado de la cuenta
+        //Comprobar las credenciales y el estado de la cuenta
         if (!Auth::attempt([
             'email' => $credenciales['email'],
             'password' => $credenciales['password'],
             'activo' => true,
         ], $request->boolean('remember'))) {
 
-            // Registrar un intento fallido durante 60 segundos
+            //Registrar un intento fallido durante 60 segundos
             RateLimiter::hit($clave, 60);
-
             throw ValidationException::withMessages([
                 'email' => 'Las credenciales no son válidas o la cuenta no está disponible.',
             ]);
         }
 
-        // Limpiar los intentos fallidos tras una autenticación correcta
+        //Limpiar los intentos fallidos tras una autenticación correcta
         RateLimiter::clear($clave);
 
-        // Regenerar el identificador de sesión
+        //Regenerar el identificador de sesión
         $request->session()->regenerate();
 
-        // Redirigir al usuario
+        //Redirigir al usuario
         return redirect()->intended(route('panel'));
     }
 
-    // Mostrar el formulario de registro
+    //Mostrar el formulario de registro
     public function mostrarRegistro(): View
     {
         return view('auth.registro');
     }
 
-    // Registrar un nuevo propietario
+    //Registrar un nuevo propietario
     public function registro(Request $request): RedirectResponse
     {
-        // Normalizar el correo electrónico
+        //Normalizar el correo electrónico
         if (is_string($request->input('email'))) {
             $request->merge([
                 'email' => Str::lower(trim($request->input('email'))),
             ]);
         }
 
-        // Validar los datos del formulario
+        //Validar los datos del formulario
         $datos = $request->validate([
             'nombre' => ['required', 'string', 'max:50'],
             'apellidos' => ['required', 'string', 'max:100'],
@@ -134,10 +131,10 @@ class AutenticacionController extends Controller
             'password.confirmed' => 'Las contraseñas no coinciden.',
         ]);
 
-        // Obtener el rol correspondiente a los propietarios
+        //Obtener el rol correspondiente a los propietarios
         $rol = Rol::where('nombre', 'Dueño')->firstOrFail();
 
-        // Crear el nuevo usuario
+        //Crear el nuevo usuario
         $usuario = new Usuario([
             'nombre' => $datos['nombre'],
             'apellidos' => $datos['apellidos'],
@@ -146,22 +143,20 @@ class AutenticacionController extends Controller
             'contrasena' => $datos['password'],
         ]);
 
-        // Asignar el rol y activar la cuenta desde el servidor
+        //Asignar el rol y activar la cuenta desde el servidor
         $usuario->rol()->associate($rol);
         $usuario->activo = true;
 
         // Guardar el usuario en la base de datos
         try {
             $usuario->save();
-
         } catch (UniqueConstraintViolationException $exception) {
-
             throw ValidationException::withMessages([
                 'email' => 'No se ha podido registrar este correo electrónico.',
             ]);
         }
 
-        // Confirmar el registro y redirigir al inicio de sesión
+        //Confirmar el registro y redirigir al inicio de sesión
         return redirect()
             ->route('login')
             ->with(
@@ -170,15 +165,15 @@ class AutenticacionController extends Controller
             );
     }
 
-    // Cerrar la sesión del usuario autenticado
+    //Cerrar la sesión del usuario autenticado
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
 
-        // Invalidar la sesión anterior
+        //Invalidar la sesión anterior
         $request->session()->invalidate();
 
-        // Generar un nuevo token de protección CSRF
+        //Generar un nuevo token de protección CSRF
         $request->session()->regenerateToken();
 
         return redirect()

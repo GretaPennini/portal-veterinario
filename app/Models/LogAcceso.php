@@ -7,16 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LogAcceso extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'log_accesos';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_log';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos utilizados para registrar las acciones desde el servidor
+    //Campos utilizados para registrar las acciones desde el servidor
     protected $fillable = [
         'id_usuario',
         'id_clinica',
@@ -27,7 +27,7 @@ class LogAcceso extends Model
         'descripcion',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -35,7 +35,7 @@ class LogAcceso extends Model
         ];
     }
 
-    // Usuario que ha realizado la acción
+    //Usuario que ha realizado la acción
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(
@@ -45,7 +45,7 @@ class LogAcceso extends Model
         );
     }
 
-    // Clínica asociada a la acción, si existe
+    //Clínica asociada a la acción, si existe
     public function clinica(): BelongsTo
     {
         return $this->belongsTo(
@@ -55,7 +55,7 @@ class LogAcceso extends Model
         );
     }
 
-    // Mascota asociada a la acción, si existe
+    //Mascota asociada a la acción, si existe
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(
@@ -65,7 +65,7 @@ class LogAcceso extends Model
         );
     }
 
-    // Registro del historial clínico asociado a la acción
+    //Registro del historial clínico asociado a la acción
     public function historialClinico(): BelongsTo
     {
         return $this->belongsTo(

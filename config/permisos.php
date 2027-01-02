@@ -2,7 +2,7 @@
 
 return [
 
-    // Administración de la plataforma
+    //Administración de la plataforma
     'gestionar-usuarios-roles' => [
         'Administrador',
     ],
@@ -15,12 +15,12 @@ return [
         'Administrador',
     ],
 
-    // Gestión de mascotas
+    //Gestión de mascotas
     'gestionar-mascotas' => [
         'Dueño',
     ],
 
-    // Permisos de acceso entre clínicas
+    //Permisos de acceso entre clínicas
     'gestionar-permisos-clinicas' => [
         'Dueño',
     ],
@@ -29,14 +29,14 @@ return [
         'Veterinario',
     ],
 
-    // Citas veterinarias
+    //Citas veterinarias
     'gestionar-citas' => [
         'Dueño',
         'Veterinario',
         'Personal de clínica',
     ],
 
-    // Información clínica
+    //Información clínica
     'consultar-historial-clinico' => [
         'Dueño',
         'Veterinario',
@@ -50,12 +50,12 @@ return [
         'Veterinario',
     ],
 
-    // Información administrativa del paciente
+    //Información administrativa del paciente
     'gestionar-datos-administrativos' => [
         'Personal de clínica',
     ],
 
-    // Tienda online
+    //Tienda online
     'gestionar-categorias' => [
         'Administrador',
     ],
@@ -80,7 +80,7 @@ return [
         'Dueño',
     ],
 
-    // Notificaciones
+    //Notificaciones
     'consultar-notificaciones' => [
         'Administrador',
         'Dueño',
@@ -88,7 +88,7 @@ return [
         'Personal de clínica',
     ],
 
-    // Perfil personal
+    //Perfil personal
     'gestionar-perfil' => [
         'Administrador',
         'Dueño',

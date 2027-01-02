@@ -7,21 +7,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Especie extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'especies';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_especie';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'nombre',
     ];
 
-    // Una especie puede tener varias razas
+    //Una especie puede tener varias razas
     public function razas(): HasMany
     {
         return $this->hasMany(
@@ -31,7 +31,7 @@ class Especie extends Model
         );
     }
 
-    // Una especie puede tener varias vacunas en el catálogo
+    //Una especie puede tener varias vacunas en el catálogo
     public function vacunasCatalogo(): HasMany
     {
         return $this->hasMany(

@@ -7,16 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Vacuna extends Model
 {
-    // Tabla asociada al modelo
+    //Tabla asociada al modelo
     protected $table = 'vacunas';
 
-    // Clave primaria
+    //Clave primaria
     protected $primaryKey = 'id_vacuna';
 
-    // La tabla no utiliza created_at ni updated_at
+    //La tabla no utiliza created_at ni updated_at
     public $timestamps = false;
 
-    // Campos permitidos para la asignación masiva
+    //Campos permitidos para la asignación masiva
     protected $fillable = [
         'id_historial',
         'id_vacuna_catalogo',
@@ -27,7 +27,7 @@ class Vacuna extends Model
         'observaciones',
     ];
 
-    // Conversión de los tipos de datos
+    //Conversión de los tipos de datos
     protected function casts(): array
     {
         return [
@@ -36,7 +36,7 @@ class Vacuna extends Model
         ];
     }
 
-    // Cada vacuna administrada pertenece a un registro clínico
+    //Cada vacuna administrada pertenece a un registro clínico
     public function historialClinico(): BelongsTo
     {
         return $this->belongsTo(
@@ -46,7 +46,7 @@ class Vacuna extends Model
         );
     }
 
-    // Tipo de vacuna administrada
+    //Tipo de vacuna administrada
     public function catalogo(): BelongsTo
     {
         return $this->belongsTo(

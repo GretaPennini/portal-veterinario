@@ -14,7 +14,7 @@ class ProductoPolicy
     ) {
     }
 
-    // Comprobar si el usuario puede gestionar la tienda de una clínica.
+    //Comprobar si el usuario puede gestionar la tienda de una clínica.
     private function puedeGestionarClinica(
         Usuario $usuario,
         int $idClinica
@@ -29,13 +29,13 @@ class ProductoPolicy
             );
     }
 
-    // Comprobar si puede acceder al catálogo de productos.
+    //Comprobar si puede acceder al catálogo de productos.
     public function viewAny(Usuario $usuario): bool
     {
         return $usuario->can('consultar-catalogo');
     }
 
-    // Comprobar si puede consultar un producto concreto.
+    //Comprobar si puede consultar un producto concreto.
     public function view(
         Usuario $usuario,
         Producto $producto
@@ -48,13 +48,13 @@ class ProductoPolicy
             return true;
         }
 
-        // Los demás usuarios solo pueden consultar productos disponibles.
+        //Los demás usuarios solo pueden consultar productos disponibles.
         return $usuario->can('consultar-catalogo')
             && $producto->activo
             && $producto->clinica?->activo === true;
     }
 
-    // Comprobar si puede crear un producto en una clínica determinada.
+    //Comprobar si puede crear un producto en una clínica determinada.
     public function create(
         Usuario $usuario,
         ?Clinica $clinica = null
@@ -67,7 +67,7 @@ class ProductoPolicy
             );
     }
 
-    // Comprobar si puede modificar un producto.
+    //Comprobar si puede modificar un producto.
     public function update(
         Usuario $usuario,
         Producto $producto
@@ -78,7 +78,7 @@ class ProductoPolicy
         );
     }
 
-    // Comprobar si puede dar de baja un producto.
+    //Comprobar si puede dar de baja un producto.
     public function delete(
         Usuario $usuario,
         Producto $producto
